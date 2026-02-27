@@ -1,0 +1,57 @@
+================================================================================
+NOVOSCREEN - MULTI-USER SYSTEM - SCHNELLSTART
+================================================================================
+
+SETUP (2 SCHRITTE):
+
+1. FIREWALL ÖFFNEN (einmalig, als Admin):
+   → Rechtsklick auf ENABLE_MULTI_USER_FIREWALL.bat
+   → "Als Administrator ausführen"
+
+2. WEB-APP STARTEN:
+   → Doppelklick auf START_MULTI_USER_WEBAPP.bat
+
+
+FERTIG! System läuft jetzt.
+
+
+KOLLEGEN MITTEILEN:
+
+   "Öffne http://10.50.11.77:5000 und klicke auf 'Analyse starten'"
+
+
+ADMIN-DASHBOARD (für Sie):
+
+   http://10.50.11.77:5000/admin
+
+   Zeigt alle aktiven Benutzer und Container.
+
+
+WAS PASSIERT AUTOMATISCH:
+
+✓ Jeder Benutzer bekommt eigenen Container
+✓ Container läuft auf eigenem Port (6000, 6001, 6002, ...)
+✓ Jeder hat eigenes Output-Verzeichnis
+✓ Keine Konflikte zwischen Benutzern
+✓ Sessions werden automatisch verwaltet
+
+
+AUFRÄUMEN:
+
+Im Admin-Dashboard:
+   → Button "Alte Sessions aufräumen" klicken
+   → Entfernt alle Sessions älter als 24 Stunden
+
+
+WICHTIG:
+
+- Ihr bisheriger Container (Port 5003) läuft WEITER
+- Multi-User System ist ZUSÄTZLICH auf Port 5000
+- Sie können beide parallel nutzen
+
+
+VOLLSTÄNDIGE ANLEITUNG:
+
+   Siehe: MULTI_USER_WEBAPP_ANLEITUNG.txt
+
+================================================================================

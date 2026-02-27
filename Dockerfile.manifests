@@ -1,0 +1,25 @@
+# Dockerfile für Illumina Manifeste
+# Build: docker build -t illumina-manifests -f Dockerfile.manifests .
+# Nutzung: Als Volume in anderen Containern mounten
+
+FROM alpine:latest
+
+LABEL description="Illumina Methylation Array Manifests (450K, EPIC, EPICv2)"
+LABEL version="1.0"
+
+# Erstelle Verzeichnis
+RUN mkdir -p /data/illumina_manifest
+
+# Kopiere alle Manifest-Dateien
+COPY manifests/HumanMethylation450K.csv /data/illumina_manifest/
+COPY manifests/HumanMethylationEPIC_v1.0.csv /data/illumina_manifest/
+COPY manifests/EPIC.hg38.manifest.tsv /data/illumina_manifest/
+COPY manifests/EPICv2.hg38.manifest.tsv /data/illumina_manifest/
+COPY manifests/HM450.hg38.manifest.tsv /data/illumina_manifest/
+COPY manifests/HM27.hg38.manifest.tsv /data/illumina_manifest/
+COPY manifests/MANIFEST_INFO.txt /data/illumina_manifest/
+
+WORKDIR /data/illumina_manifest
+
+# Zeige Inhalt beim Start
+CMD ["ls", "-lh", "/data/illumina_manifest/"]

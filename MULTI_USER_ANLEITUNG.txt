@@ -1,0 +1,207 @@
+================================================================================
+NOVOSCREEN - MULTI-USER CONTAINER SYSTEM
+================================================================================
+
+ÜBERSICHT
+---------
+Dieses System ermöglicht es mehreren Benutzern gleichzeitig, unabhängige
+NovoScreen-Analysen durchzuführen. Jeder Benutzer erhält einen eigenen
+Docker-Container mit separatem Port und eigenem Output-Verzeichnis.
+
+
+WICHTIGE DATEIEN
+----------------
+✓ multi_user_container_manager.py    - Hauptprogramm (Python-Script)
+✓ CREATE_USER_CONTAINER.bat          - Neuen Container erstellen
+✓ LIST_USER_CONTAINERS.bat           - Aktive Container anzeigen
+✓ CLEANUP_USER_CONTAINERS.bat        - Gestoppte Container aufräumen
+
+
+WIE FUNKTIONIERT ES?
+--------------------
+1. Jeder neue Benutzer bekommt einen eigenen Docker-Container
+2. Container läuft auf eigenem Port (6000, 6001, 6002, ...)
+3. Jeder Container hat ein eigenes Output-Verzeichnis
+4. Container können parallel laufen - keine Konflikte!
+
+
+VERWENDUNG
+----------
+
+1. NEUEN CONTAINER FÜR BENUTZER ERSTELLEN
+   ----------------------------------------
+   Methode 1: Doppelklick auf CREATE_USER_CONTAINER.bat
+              → Auto-generierte User-ID
+
+   Methode 2: Mit spezifischer User-ID:
+              CREATE_USER_CONTAINER.bat "Dr.Mueller"
+              CREATE_USER_CONTAINER.bat "192.168.1.50"
+
+   Ausgabe:
+   ✓ Container created successfully!
+     Container ID: a1b2c3d4e5f6
+     Access URL: http://localhost:6000
+     Network URL: http://10.50.11.77:6000
+     Output: C:\...\output_user_xxx_20251120_123456
+
+   → Geben Sie dem Benutzer die Network URL!
+
+
+2. AKTIVE CONTAINER ANZEIGEN
+   --------------------------
+   Doppelklick auf LIST_USER_CONTAINERS.bat
+
+   Zeigt:
+   - Alle laufenden Container
+   - Ports und URLs
+   - Status (Running/Stopped)
+   - Output-Verzeichnisse
+
+
+3. GESTOPPTE CONTAINER AUFRÄUMEN
+   ------------------------------
+   Doppelklick auf CLEANUP_USER_CONTAINERS.bat
+
+   Entfernt alle gestoppten Container.
+   Laufende Container werden NICHT beeinflusst!
+
+
+BEISPIEL-WORKFLOW
+-----------------
+
+Szenario: 3 Kollegen wollen gleichzeitig Analysen durchführen
+
+Schritt 1: Container für jeden erstellen
+   > CREATE_USER_CONTAINER.bat "Dr.Mueller"
+   → http://10.50.11.77:6000
+
+   > CREATE_USER_CONTAINER.bat "Dr.Schmidt"
+   → http://10.50.11.77:6001
+
+   > CREATE_USER_CONTAINER.bat "Dr.Weber"
+   → http://10.50.11.77:6002
+
+Schritt 2: URLs an Kollegen weitergeben
+   Email an Dr. Mueller: "Öffne http://10.50.11.77:6000"
+   Email an Dr. Schmidt: "Öffne http://10.50.11.77:6001"
+   Email an Dr. Weber:   "Öffne http://10.50.11.77:6002"
+
+Schritt 3: Jeder startet seine Analyse über die Web-Oberfläche
+   - Alle 3 Analysen laufen parallel
+   - Keine Konflikte
+   - Jeder hat eigene Ergebnisse
+
+Schritt 4: Später aufräumen
+   > CLEANUP_USER_CONTAINERS.bat
+   → Entfernt alle gestoppten Container
+
+
+PORT-VERGABE
+------------
+Ports werden automatisch vergeben:
+- Port 5003: Ihr Haupt-Container (läuft immer)
+- Port 6000: Erster Benutzer-Container
+- Port 6001: Zweiter Benutzer-Container
+- Port 6002: Dritter Benutzer-Container
+- usw.
+
+
+OUTPUT-VERZEICHNISSE
+--------------------
+Jeder Container bekommt sein eigenes Verzeichnis:
+
+output_user_1732123456_20251120_100000/
+output_user_Dr.Mueller_20251120_103000/
+output_user_192.168.1.50_20251120_110000/
+
+Verzeichnisse bleiben auch nach Container-Stop erhalten!
+
+
+ERWEITERTE VERWENDUNG (Python-Script direkt)
+---------------------------------------------
+
+Alle Container anzeigen:
+   python multi_user_container_manager.py list
+
+Container erstellen:
+   python multi_user_container_manager.py create
+   python multi_user_container_manager.py create "Dr.Mueller"
+
+Container stoppen:
+   python multi_user_container_manager.py stop <container-id>
+
+Container entfernen:
+   python multi_user_container_manager.py remove <container-id>
+
+Aufräumen:
+   python multi_user_container_manager.py cleanup
+
+
+VERWALTUNGS-DATEI
+-----------------
+Das System speichert aktive Container in:
+   active_containers.json
+
+Diese Datei enthält:
+- Container-IDs
+- User-IDs
+- Ports
+- Output-Verzeichnisse
+- Erstellungszeitpunkt
+
+
+FIREWALL
+--------
+Falls Zugriff aus dem Firmennetzwerk nicht funktioniert:
+
+1. ENABLE_NETWORK_ACCESS.bat als Administrator ausführen
+   → Öffnet Port 5003
+
+2. Für Benutzer-Container (6000+) auch Firewall-Regel erstellen:
+
+   Windows Firewall → Erweiterte Einstellungen → Eingehende Regeln
+   → Neue Regel → Port → TCP → Spezifische Ports: 6000-6100
+
+   ODER per PowerShell als Administrator:
+
+   New-NetFirewallRule -DisplayName "NovoScreen User Ports" `
+     -Direction Inbound -LocalPort 6000-6100 -Protocol TCP -Action Allow
+
+
+TIPPS
+-----
+✓ Container-Namen enthalten User-ID und Zeitstempel
+✓ Jeder Container ist komplett isoliert
+✓ Output-Verzeichnisse werden automatisch erstellt
+✓ Sie können Container stoppen ohne Daten zu verlieren
+✓ Cleanup entfernt nur gestoppte Container
+✓ Ihr Haupt-Container (Port 5003) läuft weiter!
+
+
+TROUBLESHOOTING
+---------------
+
+Problem: "Port already in use"
+Lösung: Script wählt automatisch nächsten freien Port
+
+Problem: Container startet nicht
+Lösung:
+  - docker ps -a (alle Container anzeigen)
+  - docker logs <container-id> (Logs prüfen)
+
+Problem: Zu viele Container laufen
+Lösung:
+  - LIST_USER_CONTAINERS.bat ausführen
+  - Ungenutzte stoppen
+  - CLEANUP_USER_CONTAINERS.bat ausführen
+
+Problem: Netzwerk-Zugriff funktioniert nicht
+Lösung:
+  - Firewall-Regeln prüfen
+  - ENABLE_NETWORK_ACCESS.bat als Admin ausführen
+  - Port-Range 6000-6100 in Firewall öffnen
+
+
+================================================================================
+Bei Fragen: Siehe Hauptdokumentation oder CLAUDE.md
+================================================================================

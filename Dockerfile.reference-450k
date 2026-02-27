@@ -1,0 +1,19 @@
+# Dockerfile für 450K Referenz-IDATs (GSE51032)
+# Build: docker build -t reference-idats-450k -f Dockerfile.reference-450k .
+# Größe: ~5.1 GB
+
+FROM alpine:latest
+
+LABEL description="NCBI GEO GSE51032 - 450K Array Reference IDATs"
+LABEL array_type="Illumina HumanMethylation450 (450K)"
+LABEL samples="845"
+LABEL source="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE51032"
+
+RUN mkdir -p /data/reference_idats/GSE51032
+
+# Kopiere alle 450K IDAT.gz Dateien
+COPY reference_idats/GSE51032/ /data/reference_idats/GSE51032/
+
+WORKDIR /data/reference_idats
+
+CMD ["sh", "-c", "echo 'GSE51032 450K Reference IDATs' && ls /data/reference_idats/GSE51032/*.idat.gz | wc -l && echo 'IDAT files available'"]

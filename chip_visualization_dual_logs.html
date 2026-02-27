@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SNP Analysis - Live Monitoring</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1a1a1a;
+            color: #fff;
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 15px 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+
+        .header h1 {
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .progress-bar {
+            margin-top: 8px;
+            height: 6px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #4CAF50;
+            transition: width 0.5s ease;
+        }
+
+        .step-info {
+            margin-top: 8px;
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        /* Main Layout: Top Chips, Bottom Logs */
+        .main-container {
+            display: flex;
+            flex-direction: column;
+            height: calc(100vh - 100px);
+        }
+
+        /* Chip Area - Top Half */
+        .chip-area {
+            flex: 0 0 50%;
+            background: #2a2a2a;
+            padding: 15px;
+            overflow-y: auto;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .chip-area h2 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: #667eea;
+        }
+
+        .chip-grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .chip {
+            background: #333;
+            border: 2px solid #555;
+            border-radius: 10px;
+            padding: 12px;
+            transition: transform 0.2s ease;
+        }
+
+        .chip:hover {
+            transform: translateY(-2px);
+            border-color: #667eea;
+        }
+
+        .chip-header {
+            text-align: center;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 10px;
+            color: #667eea;
+            padding: 6px;
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 5px;
+        }
+
+        .sample-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 4px;
+            margin-bottom: 8px;
+        }
+
+        .sample {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .sample:hover {
+            transform: scale(1.15);
+            z-index: 10;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.5);
+        }
+
+        /* Status Colors */
+        .sample.ok {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+        }
+
+        .sample.warning {
+            background: linear-gradient(135deg, #FF9800, #F57C00);
+            color: white;
+        }
+
+        .sample.error {
+            background: linear-gradient(135deg, #f44336, #d32f2f);
+            color: white;
+        }
+
+        .sample.pending {
+            background: #555;
+            color: #aaa;
+        }
+
+        .sample.processing {
+            background: linear-gradient(135deg, #2196F3, #1976D2);
+            color: white;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .chip-id {
+            text-align: center;
+            margin-top: 8px;
+            font-size: 10px;
+            color: #888;
+            font-family: 'Courier New', monospace;
+            padding: 4px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 3px;
+        }
+
+        .chip-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 6px;
+            font-size: 9px;
+            color: #aaa;
+        }
+
+        .chip-stat {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .stat-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+        }
+
+        .stat-dot.ok { background: #4CAF50; }
+        .stat-dot.warning { background: #FF9800; }
+        .stat-dot.error { background: #f44336; }
+
+        /* Log Area - Bottom Half with TWO logs side by side */
+        .log-area {
+            flex: 0 0 50%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+        }
+
+        .log-panel {
+            background: #1e1e1e;
+            padding: 15px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 11px;
+            border-right: 2px solid #667eea;
+        }
+
+        .log-panel:last-child {
+            border-right: none;
+        }
+
+        .log-panel h2 {
+            font-size: 16px;
+            margin-bottom: 12px;
+            font-family: 'Segoe UI', sans-serif;
+            position: sticky;
+            top: 0;
+            background: #1e1e1e;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #667eea;
+            z-index: 10;
+        }
+
+        .log-panel.log1 h2 {
+            color: #4CAF50;
+        }
+
+        .log-panel.log2 h2 {
+            color: #2196F3;
+        }
+
+        .log-output {
+            white-space: pre-wrap;
+            line-height: 1.5;
+            color: #0f0;
+        }
+
+        .log-line {
+            margin: 1px 0;
+        }
+
+        .log-line.step {
+            color: #2196F3;
+            font-weight: bold;
+        }
+
+        .log-line.success {
+            color: #4CAF50;
+        }
+
+        .log-line.error {
+            color: #f44336;
+        }
+
+        .log-line.warning {
+            color: #FF9800;
+        }
+
+        .log-line.info {
+            color: #00bcd4;
+        }
+
+        /* Tooltip */
+        .tooltip {
+            position: fixed;
+            background: rgba(0,0,0,0.95);
+            color: white;
+            padding: 10px 14px;
+            border-radius: 6px;
+            font-size: 11px;
+            pointer-events: none;
+            z-index: 1000;
+            max-width: 280px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+            border: 1px solid #667eea;
+            display: none;
+        }
+
+        .tooltip.show {
+            display: block;
+        }
+
+        .tooltip-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #667eea;
+        }
+
+        .tooltip-metrics {
+            font-size: 10px;
+            line-height: 1.4;
+        }
+
+        /* Loading spinner */
+        .loading {
+            text-align: center;
+            padding: 30px;
+            color: #888;
+        }
+
+        .spinner {
+            border: 3px solid rgba(255,255,255,0.1);
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #555;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #667eea;
+        }
+
+        /* Auto-scroll indicator */
+        .auto-scroll-indicator {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(102, 126, 234, 0.8);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 10px;
+            display: none;
+        }
+
+        .auto-scroll-indicator.active {
+            display: block;
+        }
+
+        /* Modal for Sample Details */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.85);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+            border: 3px solid #667eea;
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 650px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.9);
+            animation: modalFadeIn 0.3s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8) translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 18px;
+            border-bottom: 2px solid #667eea;
+        }
+
+        .modal-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .modal-close {
+            background: rgba(255,255,255,0.1);
+            border: none;
+            color: #fff;
+            font-size: 32px;
+            cursor: pointer;
+            padding: 5px;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.2s ease;
+            line-height: 1;
+        }
+
+        .modal-close:hover {
+            background: rgba(255,255,255,0.2);
+            color: #f44336;
+            transform: rotate(90deg);
+        }
+
+        .modal-status-banner {
+            padding: 18px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+            border: 2px solid rgba(255,255,255,0.1);
+        }
+
+        .modal-status-banner.ok {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+        }
+
+        .modal-status-banner.warning {
+            background: linear-gradient(135deg, #FF9800, #F57C00);
+        }
+
+        .modal-status-banner.error {
+            background: linear-gradient(135deg, #f44336, #d32f2f);
+        }
+
+        .modal-status-banner.pending {
+            background: #555;
+            color: #aaa;
+        }
+
+        .modal-status-banner.processing {
+            background: linear-gradient(135deg, #2196F3, #1976D2);
+            animation: pulse 1.5s infinite;
+        }
+
+        .modal-section {
+            margin-bottom: 25px;
+        }
+
+        .modal-section-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(102, 126, 234, 0.3);
+        }
+
+        .modal-metric {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 15px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            margin-bottom: 10px;
+            border-left: 4px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .modal-metric:hover {
+            background: rgba(255,255,255,0.08);
+        }
+
+        .modal-metric.good {
+            border-left-color: #4CAF50;
+        }
+
+        .modal-metric.bad {
+            border-left-color: #f44336;
+        }
+
+        .modal-metric.warn {
+            border-left-color: #FF9800;
+        }
+
+        .modal-metric-label {
+            color: #bbb;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .modal-metric-value {
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .modal-metric-value.good {
+            color: #4CAF50;
+        }
+
+        .modal-metric-value.bad {
+            color: #f44336;
+        }
+
+        .modal-metric-value.warn {
+            color: #FF9800;
+        }
+
+        .modal-problems {
+            background: rgba(244, 67, 54, 0.15);
+            border: 2px solid rgba(244, 67, 54, 0.4);
+            border-left: 5px solid #f44336;
+            padding: 18px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .modal-problems-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #f44336;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .modal-problem-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 10px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .modal-problem-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .problem-icon {
+            color: #f44336;
+            font-weight: bold;
+            flex-shrink: 0;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sample Details Modal -->
+    <div id="sampleModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title" id="modalTitle">Sample Details</div>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-status-banner" id="modalStatusBanner">
+                <span id="modalStatusText">Loading...</span>
+            </div>
+            <div class="modal-section">
+                <div class="modal-section-title">📊 Quality Metrics</div>
+                <div id="modalMetrics"></div>
+            </div>
+            <div id="modalProblems" style="display:none;">
+                <div class="modal-problems">
+                    <div class="modal-problems-title">⚠️ Detected Issues</div>
+                    <div id="modalProblemsList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="header">
+        <h1>🧬 SNP Analysis - Live Monitoring</h1>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+        </div>
+        <div class="step-info" id="step-info">Initializing...</div>
+    </div>
+
+    <div class="main-container">
+        <!-- Chip Visualization Area (Top) -->
+        <div class="chip-area">
+            <h2>📊 Sample Quality Overview</h2>
+            <div id="chip-grid-container" class="chip-grid-container">
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <div>Loading chip data...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dual Log Area (Bottom) -->
+        <div class="log-area">
+            <!-- Log Panel 1: Analysis Log -->
+            <div class="log-panel log1">
+                <h2>📋 Analysis Log</h2>
+                <div class="log-output" id="log-output-1"></div>
+                <div class="auto-scroll-indicator" id="auto-scroll-1">Auto-scroll ON</div>
+            </div>
+
+            <!-- Log Panel 2: Diagnostics Log -->
+            <div class="log-panel log2">
+                <h2>🔬 Diagnostics Log</h2>
+                <div class="log-output" id="log-output-2"></div>
+                <div class="auto-scroll-indicator" id="auto-scroll-2">Auto-scroll ON</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="tooltip" id="tooltip">
+        <div class="tooltip-title" id="tooltip-title"></div>
+        <div class="tooltip-metrics" id="tooltip-metrics"></div>
+    </div>
+
+    <script>
+        class ChipVisualizer {
+            constructor() {
+                this.chips = {};
+                this.updateInterval = 3000; // 3 seconds
+                this.log1Lines = [];
+                this.log2Lines = [];
+                this.maxLogLines = 500;
+                this.autoScroll1 = true;
+                this.autoScroll2 = true;
+                this.init();
+            }
+
+            init() {
+                this.setupTooltip();
+                this.setupScrollDetection();
+                this.startAutoUpdate();
+            }
+
+            setupTooltip() {
+                const tooltip = document.getElementById('tooltip');
+                document.addEventListener('mousemove', (e) => {
+                    if (tooltip.classList.contains('show')) {
+                        tooltip.style.left = (e.pageX + 15) + 'px';
+                        tooltip.style.top = (e.pageY + 15) + 'px';
+                    }
+                });
+            }
+
+            setupScrollDetection() {
+                // Log 1 scroll detection
+                const log1 = document.getElementById('log-output-1').parentElement;
+                log1.addEventListener('scroll', () => {
+                    const isAtBottom = log1.scrollHeight - log1.scrollTop <= log1.clientHeight + 50;
+                    this.autoScroll1 = isAtBottom;
+                    document.getElementById('auto-scroll-1').classList.toggle('active', isAtBottom);
+                });
+
+                // Log 2 scroll detection
+                const log2 = document.getElementById('log-output-2').parentElement;
+                log2.addEventListener('scroll', () => {
+                    const isAtBottom = log2.scrollHeight - log2.scrollTop <= log2.clientHeight + 50;
+                    this.autoScroll2 = isAtBottom;
+                    document.getElementById('auto-scroll-2').classList.toggle('active', isAtBottom);
+                });
+            }
+
+            async fetchStatus() {
+                try {
+                    const response = await fetch('/api/chip_status');
+                    const data = await response.json();
+                    this.updateDisplay(data);
+                } catch (error) {
+                    console.error('Failed to fetch status:', error);
+                }
+            }
+
+            updateDisplay(data) {
+                this.updateProgress(data);
+                this.updateChipDisplay(data);
+                this.updateLogs(data);
+            }
+
+            updateProgress(data) {
+                const progress = (data.current_step / data.total_steps) * 100;
+                document.getElementById('progress-fill').style.width = progress + '%';
+                document.getElementById('step-info').textContent =
+                    `Step ${data.current_step}/${data.total_steps}: ${data.current_step_name}`;
+            }
+
+            updateChipDisplay(data) {
+                const container = document.getElementById('chip-grid-container');
+
+                if (!data.chips || Object.keys(data.chips).length === 0) {
+                    container.innerHTML = '<div class="loading">No chips detected</div>';
+                    return;
+                }
+
+                container.innerHTML = '';
+                Object.entries(data.chips).forEach(([chipId, chipData]) => {
+                    const chipDiv = this.createChipElement(chipId, chipData);
+                    container.appendChild(chipDiv);
+                });
+            }
+
+            createChipElement(chipId, chipData) {
+                const chip = document.createElement('div');
+                chip.className = 'chip';
+
+                // Header
+                const header = document.createElement('div');
+                header.className = 'chip-header';
+                header.textContent = `Chip ${chipId.replace('chip', '')}`;
+                chip.appendChild(header);
+
+                // Sample Grid
+                const grid = document.createElement('div');
+                grid.className = 'sample-grid';
+
+                let okCount = 0, warningCount = 0, errorCount = 0;
+
+                // Create 24 samples
+                for (let row = 1; row <= 12; row++) {
+                    for (let col = 1; col <= 2; col++) {
+                        const sampleId = `R${String(row).padStart(2, '0')}C${String(col).padStart(2, '0')}`;
+                        const sampleData = chipData.samples[sampleId] || {
+                            status: 'pending',
+                            tooltip: 'Not started',
+                            metrics: {}
+                        };
+
+                        if (sampleData.status === 'ok') okCount++;
+                        else if (sampleData.status === 'warning') warningCount++;
+                        else if (sampleData.status === 'error') errorCount++;
+
+                        const sampleDiv = document.createElement('div');
+                        sampleDiv.className = `sample ${sampleData.status}`;
+                        sampleDiv.textContent = String(row * 2 - (2 - col)).padStart(2, '0');
+
+                        sampleDiv.addEventListener('mouseenter', () => {
+                            this.showTooltip(sampleId, sampleData);
+                        });
+
+                        sampleDiv.addEventListener('mouseleave', () => {
+                            this.hideTooltip();
+                        });
+
+                        // Add click handler for modal
+                        sampleDiv.addEventListener('click', () => {
+                            this.openModal(chipId, sampleId, sampleData);
+                        });
+
+                        grid.appendChild(sampleDiv);
+                    }
+                }
+                chip.appendChild(grid);
+
+                // Chip ID
+                const chipIdDiv = document.createElement('div');
+                chipIdDiv.className = 'chip-id';
+                chipIdDiv.textContent = chipData.serial;
+                chip.appendChild(chipIdDiv);
+
+                // Stats
+                const statsDiv = document.createElement('div');
+                statsDiv.className = 'chip-stats';
+                statsDiv.innerHTML = `
+                    <div class="chip-stat">
+                        <div class="stat-dot ok"></div>
+                        <span>${okCount}</span>
+                    </div>
+                    <div class="chip-stat">
+                        <div class="stat-dot warning"></div>
+                        <span>${warningCount}</span>
+                    </div>
+                    <div class="chip-stat">
+                        <div class="stat-dot error"></div>
+                        <span>${errorCount}</span>
+                    </div>
+                `;
+                chip.appendChild(statsDiv);
+
+                return chip;
+            }
+
+            updateLogs(data) {
+                // Split logs between two panels
+                // Log 1: Analysis steps (STEP1, STEP2, STEP3, etc.)
+                // Log 2: Diagnostics (DIAGNOSTICS, PCA, CNV, HWE, etc.)
+
+                if (data.logs && data.logs.analysis) {
+                    this.updateLogPanel('log-output-1', data.logs.analysis, this.autoScroll1);
+                }
+
+                if (data.logs && data.logs.diagnostics) {
+                    this.updateLogPanel('log-output-2', data.logs.diagnostics, this.autoScroll2);
+                }
+            }
+
+            updateLogPanel(elementId, logLines, autoScroll) {
+                const logElement = document.getElementById(elementId);
+                const container = logElement.parentElement;
+
+                // Append new lines
+                logLines.forEach(line => {
+                    const logLine = document.createElement('div');
+                    logLine.className = 'log-line';
+
+                    // Classify line type
+                    if (line.includes('STEP') || line.includes('====')) {
+                        logLine.classList.add('step');
+                    } else if (line.includes('✓') || line.includes('complete') || line.includes('OK')) {
+                        logLine.classList.add('success');
+                    } else if (line.includes('ERROR') || line.includes('failed')) {
+                        logLine.classList.add('error');
+                    } else if (line.includes('WARNING') || line.includes('⚠')) {
+                        logLine.classList.add('warning');
+                    } else if (line.includes('INFO') || line.includes('[DIAGNOSTICS]')) {
+                        logLine.classList.add('info');
+                    }
+
+                    logLine.textContent = line;
+                    logElement.appendChild(logLine);
+                });
+
+                // Limit lines
+                while (logElement.children.length > this.maxLogLines) {
+                    logElement.removeChild(logElement.firstChild);
+                }
+
+                // Auto-scroll if enabled
+                if (autoScroll) {
+                    container.scrollTop = container.scrollHeight;
+                }
+            }
+
+            showTooltip(sampleId, data) {
+                const tooltip = document.getElementById('tooltip');
+                const title = document.getElementById('tooltip-title');
+                const metrics = document.getElementById('tooltip-metrics');
+
+                title.textContent = sampleId;
+
+                let metricsHtml = `Status: ${data.status}<br>`;
+                if (data.metrics.n_betas) {
+                    metricsHtml += `Beta values: ${data.metrics.n_betas.toLocaleString()}<br>`;
+                }
+                if (data.metrics.call_rate !== undefined) {
+                    metricsHtml += `Call rate: ${(data.metrics.call_rate * 100).toFixed(1)}%<br>`;
+                }
+                if (data.metrics.shift_rate !== undefined) {
+                    metricsHtml += `Shift rate: ${(data.metrics.shift_rate * 100).toFixed(1)}%<br>`;
+                }
+                metricsHtml += `<br>${data.tooltip}`;
+
+                metrics.innerHTML = metricsHtml;
+                tooltip.classList.add('show');
+            }
+
+            hideTooltip() {
+                document.getElementById('tooltip').classList.remove('show');
+            }
+
+            openModal(chipId, sampleId, sampleData) {
+                // Set modal title
+                document.getElementById('modalTitle').textContent = `${chipId} - ${sampleId}`;
+
+                // Set status banner
+                const statusBanner = document.getElementById('modalStatusBanner');
+                const statusText = document.getElementById('modalStatusText');
+                statusBanner.className = 'modal-status-banner ' + sampleData.status;
+
+                const statusLabels = {
+                    'ok': '✓ Hervorragende Qualität',
+                    'warning': '⚠ Akzeptable Qualität',
+                    'error': '✗ Schlechte Qualität',
+                    'processing': '⏳ In Bearbeitung',
+                    'pending': '⏸ Ausstehend'
+                };
+                statusText.textContent = statusLabels[sampleData.status] || sampleData.status;
+
+                // Populate metrics
+                this.populateModalMetrics(sampleData);
+
+                // Generate problems list
+                this.generateModalProblems(sampleData);
+
+                // Show modal
+                document.getElementById('sampleModal').classList.add('show');
+            }
+
+            closeModal() {
+                document.getElementById('sampleModal').classList.remove('show');
+            }
+
+            populateModalMetrics(sampleData) {
+                const metrics = sampleData.metrics || {};
+                const metricsHTML = [];
+
+                // SNP Count
+                if (metrics.n_betas !== undefined) {
+                    const quality = metrics.n_betas > 700000 ? 'good' : metrics.n_betas > 500000 ? 'warn' : 'bad';
+                    metricsHTML.push(`
+                        <div class="modal-metric ${quality}">
+                            <span class="modal-metric-label">Erkannte SNPs:</span>
+                            <span class="modal-metric-value ${quality}">${metrics.n_betas.toLocaleString()}</span>
+                        </div>
+                    `);
+                }
+
+                // Call Rate
+                if (metrics.call_rate !== undefined) {
+                    const quality = metrics.call_rate > 0.95 ? 'good' : metrics.call_rate > 0.90 ? 'warn' : 'bad';
+                    metricsHTML.push(`
+                        <div class="modal-metric ${quality}">
+                            <span class="modal-metric-label">Call Rate:</span>
+                            <span class="modal-metric-value ${quality}">${(metrics.call_rate * 100).toFixed(1)}%</span>
+                        </div>
+                    `);
+                }
+
+                // Shift Rate
+                if (metrics.shift_rate !== undefined) {
+                    const quality = metrics.shift_rate < 0.05 ? 'good' : metrics.shift_rate < 0.10 ? 'warn' : 'bad';
+                    metricsHTML.push(`
+                        <div class="modal-metric ${quality}">
+                            <span class="modal-metric-label">Shift Rate:</span>
+                            <span class="modal-metric-value ${quality}">${(metrics.shift_rate * 100).toFixed(2)}%</span>
+                        </div>
+                    `);
+                }
+
+                document.getElementById('modalMetrics').innerHTML = metricsHTML.join('');
+            }
+
+            generateModalProblems(sampleData) {
+                const metrics = sampleData.metrics || {};
+                const problems = [];
+
+                // Check SNP count
+                if (metrics.n_betas < 500000) {
+                    problems.push({
+                        icon: '❌',
+                        text: `Kritisch wenig SNPs erkannt: ${metrics.n_betas?.toLocaleString() || 'N/A'} (Minimum: 500,000)`
+                    });
+                } else if (metrics.n_betas < 700000) {
+                    problems.push({
+                        icon: '⚠️',
+                        text: `Niedrige SNP-Anzahl: ${metrics.n_betas?.toLocaleString() || 'N/A'} (Empfohlen: > 700,000)`
+                    });
+                }
+
+                // Check call rate
+                if (metrics.call_rate < 0.90) {
+                    problems.push({
+                        icon: '❌',
+                        text: `Kritisch niedrige Call Rate: ${(metrics.call_rate * 100).toFixed(1)}% (Minimum: 90%)`
+                    });
+                } else if (metrics.call_rate < 0.95) {
+                    problems.push({
+                        icon: '⚠️',
+                        text: `Niedrige Call Rate: ${(metrics.call_rate * 100).toFixed(1)}% (Empfohlen: > 95%)`
+                    });
+                }
+
+                // Check shift rate
+                if (metrics.shift_rate > 0.10) {
+                    problems.push({
+                        icon: '❌',
+                        text: `Kritisch hohe Shift Rate: ${(metrics.shift_rate * 100).toFixed(2)}% (Maximum: 10%)`
+                    });
+                } else if (metrics.shift_rate > 0.05) {
+                    problems.push({
+                        icon: '⚠️',
+                        text: `Erhöhte Shift Rate: ${(metrics.shift_rate * 100).toFixed(2)}% (Empfohlen: < 5%)`
+                    });
+                }
+
+                // Show/hide problems section
+                const problemsDiv = document.getElementById('modalProblems');
+                if (problems.length > 0) {
+                    const problemsHTML = problems.map(p => `
+                        <div class="modal-problem-item">
+                            <span class="problem-icon">${p.icon}</span>
+                            <span>${p.text}</span>
+                        </div>
+                    `).join('');
+                    document.getElementById('modalProblemsList').innerHTML = problemsHTML;
+                    problemsDiv.style.display = 'block';
+                } else {
+                    problemsDiv.style.display = 'none';
+                }
+            }
+
+            startAutoUpdate() {
+                this.fetchStatus();
+                setInterval(() => this.fetchStatus(), this.updateInterval);
+            }
+        }
+
+        // Global closeModal function for onclick handler in HTML
+        window.closeModal = function() {
+            document.getElementById('sampleModal').classList.remove('show');
+        };
+
+        // Close modal when clicking outside
+        document.addEventListener('DOMContentLoaded', () => {
+            const visualizer = new ChipVisualizer();
+
+            document.getElementById('sampleModal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeModal();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+# Dockerfile für Illumina Manifeste Container
+# Dieser Container enthält alle Illumina BeadChip Manifeste
+# und kann als Data Volume für andere Container verwendet werden
+
+FROM alpine:latest
+
+LABEL maintainer="Novogenia GmbH"
+LABEL description="Illumina BeadChip Manifeste für SNP-Analyse"
+LABEL version="1.0"
+
+# Erstelle Manifest-Verzeichnis
+RUN mkdir -p /manifests/gsa /manifests/epic_v1 /manifests/epic_v2 /manifests/novoscreen
+
+# Kopiere alle Manifeste in den Container
+# GSA (Global Screening Array)
+COPY illumina_manifests/GSA-24v3-0_A1.csv /manifests/gsa/
+COPY illumina_manifests/GSA-24v3-0_A2.csv /manifests/gsa/
+
+# EPIC v1.0 (850k) - CSV only (BPM file has parsing issues)
+# Note: BPM file MethylationEPIC_v-1-0_B4.bpm excluded due to parsing errors with IlluminaBeadArrayFiles
+COPY illumina_manifests/infinium-methylationepic-v-1-0-b5-manifest-file.csv /manifests/epic_v1/
+
+# EPIC v2.0 (935k)
+COPY illumina_manifests/EPIC-8v2-0_A1.csv /manifests/epic_v2/
+COPY illumina_manifests/EPIC-8v2-0_A2.csv /manifests/epic_v2/
+
+# NovoScreen Custom Manifest (wird vom Haupt-Image verwendet)
+COPY ManifestFile/NovoScreen01_20032937X376089_A2.csv /manifests/novoscreen/
+
+# Setze Berechtigungen
+RUN chmod -R 755 /manifests
+
+# Zeige Manifest-Inhalt beim Start
+CMD ["ls", "-laR", "/manifests"]
+
+# Volume für externe Nutzung
+VOLUME ["/manifests"]

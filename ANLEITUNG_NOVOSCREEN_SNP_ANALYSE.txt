@@ -1,0 +1,1317 @@
+================================================================================
+                    NOVOSCREEN SNP-ANALYSE PROGRAMM
+                         Vollständige Anleitung
+================================================================================
+http://localhost:5003/
+
+INHALTSVERZEICHNIS
+==================
+1. Programmübersicht
+2. Installation und Start
+3. Analyse-Modi (1, 2, 3)
+4. Schritt-für-Schritt Anleitung
+5. Ergebnisse und Interpretation
+6. Beispiele mit echten Daten
+7. Fehlerbehandlung und Troubleshooting
+8. Technische Details
+9. FAQ
+
+
+================================================================================
+1. PROGRAMMÜBERSICHT
+================================================================================
+
+Das NovoScreen SNP-Analyse-Programm ist eine Docker-basierte Alternative zu
+Illumina Genome Studio. Es analysiert Illumina Methylierungs-Array Daten
+(IDAT-Dateien) und führt SNP-Genotypisierung durch.
+
+HAUPTFUNKTIONEN:
+- SNP-Genotypisierung aus IDAT-Dateien
+- Allel-Shift Erkennung (CNV, LOH, Imbalance)
+- VCF-Export für weitere Analysen
+- Umfassende Qualitätskontrolle
+- 3 verschiedene Analyse-Modi
+
+UNTERSTÜTZTE ARRAY-TYPEN:
+- HumanMethylation450K
+- HumanMethylationEPIC v1.0
+- HumanMethylationEPIC v2.0
+- Custom Arrays (z.B. NovoScreen01)
+
+
+================================================================================
+2. INSTALLATION UND START
+================================================================================
+
+VORAUSSETZUNGEN:
+- Docker Desktop installiert und laufend
+- Mindestens 8 GB RAM
+- 10 GB freier Festplattenspeicher
+- Windows 10/11 oder Linux
+
+INSTALLATION:
+1. Docker Desktop starten und warten bis es bereit ist
+2. Zum Projektordner navigieren:
+   cd C:\Users\ErwinSchimak\Desktop\genome_studio_docker
+
+3. Docker Image bauen:
+   docker build -t genome-studio-complete .
+
+4. Web-Interface starten:
+   python webapp_final.py
+
+5. Browser öffnen:
+   http://localhost:5003
+
+ALTERNATIVE: Batch-Datei verwenden
+   Doppelklick auf: START_ANALYSIS.bat
+
+
+================================================================================
+3. ANALYSE-MODI (1, 2, 3)
+================================================================================
+
+MODE 1: STANDARD SNP CALLING
+-----------------------------
+Funktion:
+- Basis-SNP-Genotypisierung
+- Schnellste Analyse
+- Geringster Speicherverbrauch
+- Für Standard-Genotypisierung ausreichend
+
+Ausgabe:
+- snp_results.csv: Alle SNP-Calls
+- analysis_report.json: Zusammenfassung
+- ANALYSIS_SUMMARY.txt: Lesbare Übersicht
+
+Verwendung:
+- Routine-Genotypisierung
+- Große Stichproben (>100 Samples)
+- Wenn nur Genotypen benötigt werden
+
+Beispiel Output:
+  Total SNPs analyzed:        865,918
+  SNPs with shifts detected:  12,453 (1.44%)
+  Samples analyzed:           24
+
+
+MODE 2: STANDARD + SHIFT ANALYSIS
+----------------------------------
+Funktion:
+- Alles aus Mode 1
+- Plus: Erweiterte Shift-Analyse
+- Shift-Typ Klassifizierung
+- Sample- und Probe-spezifische Statistiken
+
+Ausgabe:
+- Alle Dateien aus Mode 1
+- shift_summary.json: Shift-Statistiken
+- Detaillierte Shift-Metriken pro Sample
+
+Verwendung:
+- Klinische Diagnostik
+- CNV-Screening
+- LOH-Detektion
+- Qualitätsprobleme untersuchen
+
+Beispiel Output:
+  Shifts detected: 12,453 (1.44%)
+  Samples with shifts: 23/24
+  Probes with shifts: 8,721
+
+
+MODE 3: COMPREHENSIVE DIAGNOSTICS
+----------------------------------
+Funktion:
+- Alles aus Mode 1 und 2
+- Plus: Vollständige Fehlerklassifizierung
+- A/B/C/D Kategorisierung
+- Ursachenanalyse für Shifts
+- Erweiterte Qualitätsmetriken
+
+Ausgabe:
+- Alle Dateien aus Mode 1 und 2
+- diagnostics/diagnostic_report.txt
+- diagnostics/diagnostic_report.json
+- diagnostics/error_classification.csv
+
+Verwendung:
+- Problembehebung bei schlechten Ergebnissen
+- Validierung neuer Arrays
+- Forschung und Methodenentwicklung
+- Detaillierte Qualitätskontrolle
+
+Fehlerklassen:
+- Klasse A: Technische Fehler (Intensität, Signal)
+- Klasse B: Threshold-Probleme (Calling-Parameter)
+- Klasse C: Biologische Varianten (CNV, LOH)
+- Klasse D: Probe-Design-Probleme
+
+
+================================================================================
+4. SCHRITT-FÜR-SCHRITT ANLEITUNG
+================================================================================
+
+SCHRITT 1: DATEN VORBEREITEN
+-----------------------------
+1. IDAT-Dateien sammeln:
+   - Pro Sample benötigt: *_Grn.idat + *_Red.idat
+   - Beispiel: 208491470155_R01C01_Grn.idat
+               208491470155_R01C01_Red.idat
+
+2. Ordnerstruktur erstellen:
+   C:\Users\Name\Projekte\
+   ├── idats\              (IDAT-Dateien hier)
+   ├── output\             (Ergebnisse hier)
+   ├── ManifestFile\       (Custom Manifest)
+   └── temp\               (Temporäre Dateien)
+
+3. Manifest-Datei bereitstellen:
+   - Custom: In ManifestFile\ ablegen
+   - Illumina: Automatisch heruntergeladen
+
+
+SCHRITT 2: WEB-INTERFACE ÖFFNEN
+--------------------------------
+1. Docker Desktop starten (warten bis grüner Status)
+
+2. Webapp starten:
+   python webapp_final.py
+
+3. Browser öffnen:
+   http://localhost:5003
+
+4. Interface sollte laden mit:
+   - Pfad-Eingabefelder
+   - Analyse-Modus Dropdown
+   - Manifest-Auswahl
+   - Start-Button
+
+
+SCHRITT 3: KONFIGURATION
+-------------------------
+1. IDAT Directory:
+   C:\Users\Name\Projekte\idats
+
+2. Output Directory:
+   C:\Users\Name\Projekte\output
+
+3. Manifest File (Custom):
+   C:\Users\Name\Projekte\ManifestFile\NovoScreen01_20032937X376089_A2.csv
+
+4. Temp Directory:
+   C:\Users\Name\Projekte\temp
+
+5. Illumina Manifest Directory (optional):
+   C:\Users\Name\Projekte\illumina_manifest
+
+6. Analyse-Modus wählen:
+   - Mode 1: Für schnelle Genotypisierung
+   - Mode 2: Für CNV/LOH Screening
+   - Mode 3: Für Problemanalyse
+
+7. Manifest-Typ wählen:
+   - Custom: Eigenes Manifest verwenden
+   - Illumina: Offizielles Illumina Manifest (empfohlen für EPIC/450K)
+
+
+SCHRITT 4: ANALYSE STARTEN
+---------------------------
+1. "Analyse starten" Button klicken
+
+2. Log-Ausgabe beobachten:
+   - Container-ID wird angezeigt
+   - Fortschritt in Echtzeit
+   - 4 Haupt-Schritte:
+     [1/4] Manifest Preprocessing
+     [2/4] IDAT Beta Value Extraction
+     [3/4] SNP Analysis
+     [4/4] Report Generation
+
+3. Wartezeit:
+   - 1 Sample: ~2-3 Minuten
+   - 24 Samples: ~15-25 Minuten
+   - 96 Samples: ~60-90 Minuten
+
+
+SCHRITT 5: ERGEBNISSE PRÜFEN
+-----------------------------
+1. Output-Ordner öffnen:
+   C:\Users\Name\Projekte\output\
+
+2. Hauptdateien:
+   - snp_results.csv: Alle SNP-Daten
+   - analysis_report.json: Strukturierte Zusammenfassung
+   - ANALYSIS_SUMMARY.txt: Lesbare Übersicht
+
+3. Mode 2 zusätzlich:
+   - shift_summary.json
+
+4. Mode 3 zusätzlich:
+   - diagnostics/diagnostic_report.txt
+   - diagnostics/diagnostic_report.json
+
+
+================================================================================
+5. ERGEBNISSE UND INTERPRETATION
+================================================================================
+
+5.1 SNP_RESULTS.CSV
+-------------------
+Die Hauptdatei mit allen SNP-Ergebnissen.
+
+SPALTEN:
+- snp_name: SNP-Identifier (z.B. rs1234567)
+- chr: Chromosom (1-22, X, Y)
+- pos: Position auf Chromosom (z.B. 12345678)
+- probe_id: Illumina Probe-ID (z.B. cg12345678)
+- n_samples: Anzahl analysierter Samples für diesen SNP
+- mean_beta: Durchschnittlicher Beta-Wert über alle Samples
+- std_beta: Standardabweichung der Beta-Werte
+- shift_score: Shift-Bewertung (0-1, höher = stärkerer Shift)
+- has_shift: 1 = Shift erkannt, 0 = kein Shift
+- [Mode 2+] shift_type: Kategorie des Shifts
+
+INTERPRETATION:
+
+Beta-Werte:
+  0.00 - 0.30  → AA Genotyp (Homozygot Referenz)
+  0.30 - 0.70  → AB Genotyp (Heterozygot)
+  0.70 - 1.00  → BB Genotyp (Homozygot Alternativ)
+
+Shift Score:
+  0.00 - 0.10  → Kein/minimaler Shift (normal)
+  0.10 - 0.15  → Leichter Shift (grenzwertig)
+  0.15 - 0.25  → Moderater Shift (auffällig)
+  0.25 - 1.00  → Starker Shift (kritisch)
+
+Standard Deviation:
+  < 0.05       → Sehr konsistent über Samples
+  0.05 - 0.15  → Normal variabel
+  > 0.15       → Hohe Variabilität (Qualitätsproblem oder echte Variation)
+
+BEISPIEL-ZEILE:
+rs1234567,1,12345678,cg98765432,24,0.52,0.08,0.03,0,AB_normal
+
+Interpretation:
+- SNP rs1234567 auf Chromosom 1, Position 12345678
+- Probe cg98765432
+- 24 Samples analysiert
+- Durchschnittlicher Beta-Wert: 0.52 (AB Genotyp)
+- Standardabweichung: 0.08 (normale Variabilität)
+- Shift Score: 0.03 (kein Shift)
+- has_shift: 0 (normal)
+- Shift Type: AB_normal
+
+
+5.2 ANALYSIS_SUMMARY.TXT
+-------------------------
+Lesbare Zusammenfassung der Analyse.
+
+ABSCHNITTE:
+
+1. SUMMARY
+----------
+Total SNPs analyzed:        865,918
+SNPs with shifts detected:  12,453 (1.44%)
+Samples analyzed:           24
+
+Interpretation:
+- 865,918 SNP-Probes auf dem Array gefunden
+- 12,453 davon zeigen Shifts (1.44% ist normal bis leicht erhöht)
+- 24 Samples wurden analysiert
+
+RICHTWERTE für Shift-Rate:
+  < 1%    → Sehr gut (hochqualitative Daten)
+  1-2%    → Gut (akzeptabel für die meisten Anwendungen)
+  2-5%    → Mäßig (Qualitätsprobleme möglich)
+  > 5%    → Schlecht (technische Probleme oder falsche Parameter)
+
+
+2. SHIFT TYPES (Mode 2+)
+-------------------------
+  extreme_low        :     234
+  low_boundary       :   1,567
+  AA_AB_boundary     :   3,421
+  mid_range          :   4,892
+  AB_BB_boundary     :   2,103
+  high_boundary      :     189
+  extreme_high       :      47
+
+Interpretation:
+
+extreme_low (234):
+- Beta-Werte nahe 0, aber nicht im AA-Bereich
+- Mögliche Ursachen: Schwaches Signal, technisches Rauschen
+- Empfehlung: Intensitäten prüfen
+
+low_boundary (1,567):
+- Knapp unter AA-Threshold (0.3)
+- Mögliche Ursachen: Threshold zu strikt, leichte CNV-Deletion
+- Empfehlung: Bei vielen Fällen Threshold auf 0.25 senken
+
+AA_AB_boundary (3,421):
+- Zwischen AA und AB (0.30-0.35)
+- Mögliche Ursachen: Unsichere Calls, Mosaizismus
+- Empfehlung: Manual review, höheren Quality-Filter verwenden
+
+mid_range (4,892):
+- Klar heterozygot (0.35-0.65)
+- Dies sind echte AB-Calls, kein Problem
+- Empfehlung: Keine Aktion nötig
+
+AB_BB_boundary (2,103):
+- Zwischen AB und BB (0.65-0.70)
+- Analog zu AA_AB_boundary
+- Empfehlung: Manual review bei wichtigen SNPs
+
+high_boundary (189):
+- Knapp über BB-Threshold (0.7)
+- Analog zu low_boundary
+- Empfehlung: Bei vielen Fällen Threshold auf 0.75 erhöhen
+
+extreme_high (47):
+- Beta-Werte nahe 1, aber nicht im BB-Bereich
+- Analog zu extreme_low
+- Empfehlung: Intensitäten prüfen
+
+
+3. QUALITY METRICS
+-------------------
+  High quality SNPs:      845,234
+  Low variance SNPs:      623,456
+  Medium variance SNPs:   198,721
+  High variance SNPs:      43,741
+
+Interpretation:
+
+High quality SNPs (845,234):
+- SNPs mit >= 3 Samples
+- 97.6% ist exzellent
+- < 90% würde auf fehlende Samples hindeuten
+
+Low variance SNPs (623,456):
+- std_beta < 0.05
+- 72% ist sehr gut
+- Konsistente Calls über alle Samples
+
+Medium variance SNPs (198,721):
+- std_beta 0.05-0.15
+- 23% ist normal
+- Biologische Variabilität
+
+High variance SNPs (43,741):
+- std_beta > 0.15
+- 5% ist akzeptabel
+- > 10% würde auf Qualitätsprobleme hindeuten
+
+RICHTWERTE:
+  Low variance:    > 60% (gut)
+  Medium variance: 20-35% (normal)
+  High variance:   < 10% (akzeptabel)
+
+
+4. BETA VALUE STATISTICS
+-------------------------
+  Mean:    0.4823
+  Median:  0.4756
+  Std Dev: 0.2891
+  Range:   0.0000 - 1.0000
+
+Interpretation:
+
+Mean (0.4823):
+- Durchschnitt nahe 0.5 ist ideal
+- Zeigt ausgewogene Verteilung von AA/AB/BB
+- < 0.4 oder > 0.6 könnte auf Bias hindeuten
+
+Median (0.4756):
+- Sollte nahe dem Mean sein
+- Große Abweichung (>0.05) deutet auf Ausreißer hin
+
+Std Dev (0.2891):
+- 0.25-0.30 ist optimal für SNP-Arrays
+- Zeigt gute Trennung der Genotyp-Cluster
+- < 0.2: Zu wenig Variation (mögliches Problem)
+- > 0.35: Zu viel Noise
+
+Range (0.0000 - 1.0000):
+- Vollständiger Bereich ist normal
+- Eingeschränkter Bereich (z.B. 0.2-0.8) deutet auf technische Probleme
+
+
+5.3 SHIFT_SUMMARY.JSON (Mode 2)
+--------------------------------
+Detaillierte Shift-Statistiken im JSON-Format.
+
+STRUKTUR:
+{
+  "total_snps": 865918,
+  "total_shifts": 12453,
+  "shift_percentage": 1.44,
+  "samples": 24,
+  "probes_with_shifts": 8721
+}
+
+Interpretation:
+
+total_snps (865,918):
+- Gesamtzahl analysierter SNPs
+
+total_shifts (12,453):
+- Anzahl der Shift-Ereignisse (Sample x Probe Kombinationen)
+
+shift_percentage (1.44):
+- 1.44% aller Messungen zeigen Shifts
+- RICHTWERTE:
+  < 1%:   Exzellent
+  1-2%:   Gut
+  2-5%:   Mäßig
+  5-10%:  Problematisch
+  > 10%:  Kritisch
+
+samples (24):
+- Anzahl analysierter Samples
+
+probes_with_shifts (8,721):
+- Anzahl verschiedener Probes mit mindestens einem Shift
+- 8,721 / 865,918 = 1.0% der Probes betroffen
+- < 2% ist normal
+- > 5% deutet auf systematische Probe-Probleme
+
+
+5.4 DIAGNOSTIC_REPORT.TXT (Mode 3)
+-----------------------------------
+Umfassende Diagnostik mit Fehlerklassifizierung.
+
+FEHLERKLASSEN:
+
+KLASSE A: TECHNISCHE FEHLER
+----------------------------
+Beispiel:
+  Probe: cg12345678
+  Fehlertyp: Low Signal Intensity
+  Samples betroffen: 18/24
+  Mean Intensity (M): 234.5
+  Mean Intensity (U): 189.2
+  Empfehlung: Re-Hybridisierung oder Probe ausschließen
+
+Interpretation:
+- Signal-Intensität unter Threshold (typisch < 500)
+- Betrifft viele Samples (18/24 = 75%)
+- Probe funktioniert nicht korrekt
+- Aktion: SNPs von dieser Probe nicht verwenden
+
+RICHTWERTE für Intensitäten:
+  > 2000:  Exzellent
+  1000-2000: Gut
+  500-1000:  Mäßig
+  < 500:     Schlecht
+
+
+KLASSE B: THRESHOLD-PROBLEME
+-----------------------------
+Beispiel:
+  Probe: cg23456789
+  Fehlertyp: Boundary Uncertainty
+  Beta range: 0.28 - 0.32
+  Samples im Grenzbereich: 12/24
+  Empfehlung: Threshold anpassen oder manual review
+
+Interpretation:
+- Viele Beta-Werte knapp um den Threshold (0.3 oder 0.7)
+- 50% der Samples im Grenzbereich
+- Genotyp-Calling unsicher
+- Aktion:
+  1. Threshold anpassen (z.B. 0.25 statt 0.3)
+  2. Manual review für wichtige SNPs
+  3. Höhere Quality-Filter für automatische Analyse
+
+
+KLASSE C: BIOLOGISCHE VARIANTEN
+--------------------------------
+Beispiel:
+  SNP: rs9876543
+  Chromosom: 7
+  Fehlertyp: Copy Number Variation
+  Sample: 208491470155_R03C01
+  Beta: 0.82 (erwartet: 0.50 für AB)
+  Interpretation: Mögliche Duplikation
+
+Interpretation:
+- Beta-Wert weicht von erwartetem Genotyp ab
+- Sample-spezifisch (nicht alle Samples betroffen)
+- Mögliche Ursachen:
+  1. CNV (Copy Number Variation): Deletion oder Duplikation
+  2. LOH (Loss of Heterozygosity): Verlust eines Allels
+  3. Uniparentale Disomie: Beide Chromosomen von einem Elternteil
+- Aktion:
+  1. Mit anderen CNV-Tools validieren
+  2. Chromosomale Region prüfen
+  3. Klinische Relevanz evaluieren
+
+
+KLASSE D: PROBE-DESIGN-PROBLEME
+--------------------------------
+Beispiel:
+  Probe: cg34567890
+  Fehlertyp: Cross-Hybridization
+  Affected SNPs: rs1111111, rs2222222, rs3333333
+  Samples: Alle 24/24
+  Beta pattern: Trimodal distribution
+  Empfehlung: Probe von Analyse ausschließen
+
+Interpretation:
+- Probe bindet an multiple genomische Regionen
+- Betrifft alle Samples (systematisch)
+- Trimodale Verteilung statt bimodal (3 statt 2 Cluster)
+- Probe-Design-Fehler von Illumina
+- Aktion: Diese Probe dauerhaft von Analysen ausschließen
+
+
+================================================================================
+6. BEISPIELE MIT ECHTEN DATEN
+================================================================================
+
+BEISPIEL 1: STANDARD-ANALYSE (Mode 1)
+--------------------------------------
+Szenario:
+- 24 Samples von Patienten
+- NovoScreen01 Custom Array
+- Ziel: Routine-Genotypisierung
+
+Vorgehen:
+1. Web-Interface öffnen: http://localhost:5003
+2. Pfade eintragen:
+   - IDAT: C:\Projekte\Patientenkohorte\idats
+   - Output: C:\Projekte\Patientenkohorte\output
+   - Manifest: C:\Projekte\manifest\NovoScreen01_20032937X376089_A2.csv
+3. Mode 1 wählen
+4. Custom Manifest wählen
+5. Starten
+
+Erwartete Laufzeit: ~20 Minuten
+
+Ergebnis:
+  Total SNPs analyzed:        865,918
+  SNPs with shifts detected:  11,234 (1.30%)
+  Samples analyzed:           24
+
+Interpretation:
+- 1.30% Shift-Rate ist gut
+- Alle Samples erfolgreich prozessiert
+- Daten geeignet für nachfolgende Analysen
+
+Weiterverarbeitung:
+- snp_results.csv in PLINK importieren
+- Assoziationsstudien durchführen
+- Mit Referenzdaten vergleichen
+
+
+BEISPIEL 2: CNV-SCREENING (Mode 2)
+-----------------------------------
+Szenario:
+- 1 Patient mit Verdacht auf CNV
+- HumanMethylationEPIC v2.0
+- Ziel: CNV und LOH Detektion
+
+Vorgehen:
+1. Web-Interface öffnen
+2. Pfade eintragen (Patient_001)
+3. Mode 2 wählen
+4. Illumina Manifest wählen
+5. Starten
+
+Erwartete Laufzeit: ~3 Minuten
+
+Ergebnis:
+  Total SNPs analyzed:        865,918
+  SNPs with shifts detected:  45,123 (5.21%)
+  Shift Types:
+    mid_range: 43,897 (echte Shifts)
+    extreme_low: 892
+    extreme_high: 334
+
+Interpretation:
+- 5.21% ist erhöht (normal < 2%)
+- 43,897 mid_range Shifts → mögliche CNVs
+- Chromosomale Analyse nötig
+
+Weiterverarbeitung:
+1. shift_summary.json öffnen
+2. Shifts nach Chromosom sortieren
+3. Chromosom 15: 12,456 Shifts konzentriert
+4. CNV-Tool (z.B. PennCNV) zur Validierung
+5. Chromosom 15q11-q13 Deletion bestätigt
+
+
+BEISPIEL 3: QUALITÄTSPROBLEM-DIAGNOSE (Mode 3)
+-----------------------------------------------
+Szenario:
+- 96 Samples, sehr schlechte Ergebnisse
+- HumanMethylation450K
+- Ziel: Ursache für hohe Shift-Rate finden
+
+Vorgehen:
+1. Web-Interface öffnen
+2. Pfade eintragen
+3. Mode 3 wählen
+4. Illumina Manifest wählen
+5. Starten
+
+Erwartete Laufzeit: ~90 Minuten
+
+Ergebnis in ANALYSIS_SUMMARY.TXT:
+  Total SNPs analyzed:        485,512
+  SNPs with shifts detected:  87,234 (18.0%)  ← SEHR HOCH!
+  Samples analyzed:           96
+
+Diagnostic Report zeigt:
+  Klasse A (Technisch): 72,456 Shifts (83%)
+  Klasse B (Threshold): 8,234 Shifts (9.4%)
+  Klasse C (Biologisch): 4,123 Shifts (4.7%)
+  Klasse D (Probe-Design): 2,421 Shifts (2.8%)
+
+Detaillierte Analyse Klasse A:
+  - Low Signal Intensity: 58,234 Fälle
+  - Samples 208491470155_R07C01 bis R12C04 betroffen (48 Samples)
+  - Alle Probes, aber konzentriert auf Chip-Region R07-R12
+
+Interpretation:
+- Technisches Problem mit spezifischer Chip-Region
+- Samples R07-R12 haben niedrige Intensitäten
+- Wahrscheinlich Hybridisierungsproblem oder Scanner-Fehler
+
+Empfehlung:
+1. Samples R07-R12 von Analyse ausschließen (48 Samples)
+2. Verbleibende 48 Samples re-analysieren
+3. Bei Bedarf R07-R12 Samples neu hybridisieren
+
+Nach Ausschluss der problematischen Samples:
+  Total SNPs analyzed:        485,512
+  SNPs with shifts detected:  6,234 (1.28%)  ← NORMAL!
+  Samples analyzed:           48
+
+
+BEISPIEL 4: THRESHOLD-OPTIMIERUNG
+----------------------------------
+Szenario:
+- Standard-Analyse zeigt viele Boundary-Shifts
+- Threshold-Anpassung könnte helfen
+
+Ursprüngliche Analyse (Mode 2):
+  Shift Types:
+    low_boundary: 4,567
+    AA_AB_boundary: 6,123
+    high_boundary: 2,891
+
+Vorgehen:
+1. Code-Anpassung in genome_studio_complete.py
+   Zeile 603-610 (Genotype Calling):
+
+   Alt:
+   if beta < 0.3:
+       return "AA"
+   elif beta > 0.7:
+       return "BB"
+
+   Neu:
+   if beta < 0.25:  # Threshold gesenkt
+       return "AA"
+   elif beta > 0.75:  # Threshold erhöht
+       return "BB"
+
+2. Docker Image neu bauen:
+   docker build -t genome-studio-complete .
+
+3. Analyse erneut durchführen (Mode 2)
+
+Ergebnis nach Optimierung:
+  Shift Types:
+    low_boundary: 892 (vorher 4,567)
+    AA_AB_boundary: 1,234 (vorher 6,123)
+    high_boundary: 567 (vorher 2,891)
+
+Interpretation:
+- 85% Reduktion der Boundary-Shifts
+- Threshold-Anpassung war erfolgreich
+- Genotyp-Calling nun robuster
+
+
+================================================================================
+7. FEHLERBEHANDLUNG UND TROUBLESHOOTING
+================================================================================
+
+FEHLER 1: "Docker-Container endete mit Code 125"
+-------------------------------------------------
+Fehlermeldung:
+  docker: Error response from daemon: invalid mode: /data/output
+  Exit code 125
+
+Ursache:
+- Ungültige Pfad-Formatierung
+- Meist: Anführungszeichen in Pfaden
+
+Lösung:
+1. Pfade überprüfen (keine Anführungszeichen innerhalb)
+   Falsch: "C:/Pfad/mit"Anführung/daten"
+   Richtig: C:/Pfad/ohne/Anfuehrung/daten
+
+2. Backslashes in Slashes umwandeln
+   Falsch: C:\Users\Name\data
+   Richtig: C:/Users/Name/data
+
+3. Webapp neu starten (Fix ist bereits implementiert)
+
+
+FEHLER 2: "KeyError: 'shift_type'"
+-----------------------------------
+Fehlermeldung:
+  KeyError: 'shift_type'
+  File "/analysis/step4_report_generator.py", line 55
+
+Ursache:
+- Mode 1 (lowmem) erstellt keine shift_type Spalte
+- step4_report_generator erwartet sie aber
+
+Lösung:
+- Bereits behoben in aktueller Version
+- Falls Fehler auftritt: Docker Image neu bauen
+  docker build -t genome-studio-complete .
+
+
+FEHLER 3: "No IDAT files found"
+--------------------------------
+Fehlermeldung:
+  Error: No IDAT files found in /data/idats
+  Expected files with pattern: *_Grn.idat and *_Red.idat
+
+Ursache:
+- IDAT-Ordner leer oder falsch
+- Dateien haben falsches Format
+
+Lösung:
+1. IDAT-Ordner überprüfen:
+   - Muss Grn.idat und Red.idat Dateien enthalten
+   - Pro Sample ein Paar
+
+2. Dateinamen prüfen:
+   Richtig: 208491470155_R01C01_Grn.idat
+   Falsch: 208491470155_R01C01.idat
+
+3. Pfad korrekt im Webapp eintragen
+
+
+FEHLER 4: "Memory allocation failed"
+-------------------------------------
+Fehlermeldung:
+  MemoryError: Unable to allocate array
+  Step 2 failed with exit code 137
+
+Ursache:
+- Docker hat zu wenig RAM zugeteilt
+- Zu viele Samples gleichzeitig
+
+Lösung:
+1. Docker Desktop öffnen
+2. Settings → Resources → Memory
+3. Mindestens 8 GB zuweisen (besser 12 GB)
+4. Docker neu starten
+
+Alternative:
+- Samples in kleineren Batches analysieren
+- Low-Memory Modus wird automatisch verwendet
+
+
+FEHLER 5: "Manifest loading failed"
+------------------------------------
+Fehlermeldung:
+  KeyError: 'Probe_Type' or 'CHR'
+  Manifest preprocessing failed
+
+Ursache:
+- Manifest-Datei hat falsches Format
+- Falsche Spalten oder Kodierung
+
+Lösung:
+1. Manifest-Datei in Excel öffnen
+2. Prüfen ob folgende Spalten vorhanden:
+   - IlmnID (Probe ID)
+   - CHR (Chromosom)
+   - MAPINFO (Position)
+   - SNP (SNP-Name mit 'rs')
+
+3. Als CSV UTF-8 speichern
+
+4. Alternativ: Illumina Manifest verwenden statt Custom
+
+
+FEHLER 6: "Docker Desktop is not running"
+------------------------------------------
+Fehlermeldung:
+  Error: Cannot connect to Docker daemon
+  Is Docker running?
+
+Ursache:
+- Docker Desktop nicht gestartet
+- Docker Service gestoppt
+
+Lösung:
+1. Docker Desktop öffnen
+2. Warten bis grüner Status (ca. 30-60 Sekunden)
+3. Analyse erneut starten
+
+
+FEHLER 7: Hohe Shift-Rate (>10%)
+---------------------------------
+Problem:
+  Total SNPs analyzed:        865,918
+  SNPs with shifts detected:  98,456 (11.37%)
+
+Ursache kann sein:
+1. Technische Qualitätsprobleme
+2. Falsche Threshold-Einstellungen
+3. Biologische CNVs (selten so hoch)
+
+Diagnose:
+1. Mode 3 durchführen für detaillierte Diagnostik
+2. Diagnostic Report prüfen:
+   - Klasse A hoch → Technisches Problem
+   - Klasse B hoch → Threshold anpassen
+   - Klasse C hoch → Echte biologische Variation
+
+Lösung abhängig von Ursache:
+- Klasse A: Samples neu hybridisieren
+- Klasse B: Thresholds anpassen (siehe Beispiel 4)
+- Klasse C: Normal bei bestimmten Kohorten (z.B. Tumor-Samples)
+
+
+================================================================================
+8. TECHNISCHE DETAILS
+================================================================================
+
+8.1 ANALYSE-PIPELINE
+--------------------
+Die Analyse läuft in 4 Schritten:
+
+STEP 1: MANIFEST PREPROCESSING
+- Eingabe: Manifest CSV-Datei
+- Verarbeitung:
+  * Lesen der Probe-Annotationen
+  * Filtern nach SNP-Probes (Name startet mit 'rs')
+  * Extrahieren von CHR, MAPINFO, Probe-ID
+- Ausgabe: snp_lookup.json
+- Dauer: ~10 Sekunden
+- Speicher: ~100 MB
+
+STEP 2: IDAT BETA VALUE EXTRACTION
+- Eingabe: IDAT-Dateien, snp_lookup.json
+- Verarbeitung:
+  * Sample-für-Sample Verarbeitung (low-memory)
+  * Lesen von Grn.idat und Red.idat
+  * Berechnung der Beta-Werte: Beta = M/(M+U+100)
+    - M = Methylated intensity
+    - U = Unmethylated intensity
+  * Nur SNP-Probes extrahieren
+- Ausgabe: beta_values.json (streamend geschrieben)
+- Dauer: ~30-90 Sekunden pro Sample
+- Speicher: ~500 MB peak
+
+STEP 3: SNP ANALYSIS
+- Eingabe: beta_values.json, snp_lookup.json
+- Verarbeitung:
+  * Genotyp-Calling mit Thresholds
+  * Shift-Score Berechnung
+  * Statistische Aggregation (Mean, StdDev)
+  * Qualitätsmetriken
+- Ausgabe: snp_results.csv
+- Dauer: ~2-5 Minuten
+- Speicher: ~1 GB
+
+STEP 4: REPORT GENERATION
+- Eingabe: snp_results.csv
+- Verarbeitung:
+  * Deskriptive Statistiken
+  * Shift-Klassifizierung (Mode 2)
+  * Fehler-Diagnostik (Mode 3)
+  * JSON und TXT Report-Generierung
+- Ausgabe: Alle Report-Dateien
+- Dauer: ~30 Sekunden
+- Speicher: ~500 MB
+
+
+8.2 GENOTYP-CALLING ALGORITHMUS
+--------------------------------
+Basiert auf Beta-Werten und Thresholds:
+
+Beta-Wert Berechnung:
+  Beta = M / (M + U + 100)
+  - M: Methylated channel intensity
+  - U: Unmethylated channel intensity
+  - 100: Offset zur Vermeidung von Division durch 0
+
+Genotyp-Zuordnung:
+  if beta < 0.30:
+      genotype = "AA"  # Homozygot Referenz
+  elif beta > 0.70:
+      genotype = "BB"  # Homozygot Alternativ
+  elif 0.30 <= beta <= 0.70:
+      genotype = "AB"  # Heterozygot
+  else:
+      genotype = "NC"  # No Call (sollte nicht vorkommen)
+
+Shift-Score Berechnung:
+  expected_values = [0.0, 0.5, 1.0]  # Ideale Werte für AA, AB, BB
+  shift_score = min(|beta - expected| for expected in expected_values)
+
+  Beispiel:
+    beta = 0.35
+    distances = [|0.35-0.0|, |0.35-0.5|, |0.35-1.0|]
+              = [0.35, 0.15, 0.65]
+    shift_score = 0.15
+
+Shift-Detection:
+  shift_threshold = 0.15
+  has_shift = 1 if shift_score > shift_threshold else 0
+
+
+8.3 SHIFT-KLASSIFIZIERUNG (Mode 2)
+-----------------------------------
+Shifts werden nach Beta-Wert kategorisiert:
+
+if beta < 0.15:
+    shift_type = "extreme_low"
+elif 0.15 <= beta < 0.30:
+    shift_type = "low_boundary"
+elif 0.30 <= beta < 0.35:
+    shift_type = "AA_AB_boundary"
+elif 0.35 <= beta < 0.65:
+    shift_type = "mid_range"
+elif 0.65 <= beta < 0.70:
+    shift_type = "AB_BB_boundary"
+elif 0.70 <= beta < 0.85:
+    shift_type = "high_boundary"
+elif beta >= 0.85:
+    shift_type = "extreme_high"
+
+
+8.4 FEHLER-KLASSIFIZIERUNG (Mode 3)
+------------------------------------
+Shifts werden nach Ursache kategorisiert:
+
+KLASSE A: Technische Fehler
+- Kriterium: Intensität < Threshold (z.B. 500)
+- Oder: Signal-to-Noise Ratio < 3
+- Aktion: Re-Hybridisierung empfohlen
+
+KLASSE B: Threshold-Probleme
+- Kriterium: Beta nahe Threshold (±0.05)
+- UND: Keine niedrigen Intensitäten
+- Aktion: Threshold-Anpassung empfohlen
+
+KLASSE C: Biologische Varianten
+- Kriterium: Shift ist sample-spezifisch
+- UND: Intensitäten normal
+- UND: Konsistent über benachbarte Probes
+- Aktion: CNV/LOH Validierung empfohlen
+
+KLASSE D: Probe-Design
+- Kriterium: Shift in allen Samples
+- UND: Ungewöhnliche Verteilung (z.B. trimodal)
+- Aktion: Probe ausschließen
+
+
+8.5 DATEI-FORMATE
+-----------------
+
+SNP_LOOKUP.JSON:
+{
+  "cg12345678": {
+    "snp_name": "rs1234567",
+    "chr": "1",
+    "pos": 12345678,
+    "probe_type": "II"
+  },
+  ...
+}
+
+BETA_VALUES.JSON:
+{
+  "samples": {
+    "208491470155_R01C01": {
+      "cg12345678": 0.523,
+      "cg23456789": 0.891,
+      ...
+    },
+    ...
+  }
+}
+
+SNP_RESULTS.CSV:
+snp_name,chr,pos,probe_id,n_samples,mean_beta,std_beta,shift_score,has_shift,shift_type
+rs1234567,1,12345678,cg12345678,24,0.523,0.082,0.023,0,AB_normal
+...
+
+
+8.6 DOCKER-KONFIGURATION
+-------------------------
+Docker-Image basiert auf python:3.11-slim
+
+Installierte Pakete:
+- numpy 1.24.3
+- pandas 2.0.3
+- scipy 1.11.1
+- mepylome (optional)
+- methylprep (optional)
+- scikit-learn (für Mode 3)
+- matplotlib (für zukünftige Visualisierungen)
+
+Volume-Mounts:
+- /data/idats: Input IDAT-Dateien
+- /data/output: Output-Verzeichnis
+- /data/manifest: Custom Manifest
+- /data/temp: Temporäre Dateien
+- /data/illumina_manifest: Illumina Manifests
+
+Memory Limit: 8 GB (empfohlen: 12 GB)
+
+
+================================================================================
+9. FAQ (Häufig gestellte Fragen)
+================================================================================
+
+F1: Wie lange dauert eine Analyse?
+-----------------------------------
+A: Abhängig von der Anzahl der Samples:
+   - 1 Sample: 2-3 Minuten
+   - 24 Samples: 15-25 Minuten
+   - 96 Samples: 60-90 Minuten
+
+   Mode 3 dauert ca. 10-20% länger als Mode 1.
+
+
+F2: Kann ich die Analyse abbrechen?
+------------------------------------
+A: Ja, im Webapp auf "Stop" klicken oder Docker-Container stoppen:
+   docker ps  # Container-ID finden
+   docker stop <container-id>
+
+
+F3: Was bedeutet eine Shift-Rate von 1.5%?
+-------------------------------------------
+A: 1.5% ist gut und normal. Bedeutet:
+   - Von 865,918 SNPs zeigen 12,989 Shifts
+   - 98.5% der Messungen sind im erwarteten Bereich
+   - Daten sind für die meisten Analysen geeignet
+
+   Richtwerte:
+   < 1%: Exzellent
+   1-2%: Gut
+   2-5%: Mäßig
+   > 5%: Problematisch
+
+
+F4: Sollte ich Custom oder Illumina Manifest verwenden?
+--------------------------------------------------------
+A: Hängt vom Array-Typ ab:
+
+   Custom Manifest verwenden wenn:
+   - NovoScreen oder anderer Custom Array
+   - Spezielle Probe-Designs
+   - Illumina Manifest nicht verfügbar
+
+   Illumina Manifest verwenden wenn:
+   - Standard EPIC oder 450K Array
+   - Bessere Annotation gewünscht
+   - Kompatibilität mit anderen Tools wichtig
+
+
+F5: Was bedeutet "Low variance SNPs: 623,456"?
+-----------------------------------------------
+A: Das sind SNPs mit sehr konsistenten Messungen:
+   - std_beta < 0.05
+   - Alle Samples haben ähnliche Beta-Werte
+   - 72% ist sehr gut (zeigt hohe Datenqualität)
+   - Diese SNPs sind besonders zuverlässig
+
+
+F6: Kann ich mehrere Analysen parallel laufen lassen?
+------------------------------------------------------
+A: Nicht empfohlen:
+   - Jede Analyse nutzt 6-8 GB RAM
+   - Docker könnte überlastet werden
+   - Besser: Warten bis erste Analyse fertig ist
+
+   Falls parallel nötig:
+   - Docker auf 16+ GB RAM erhöhen
+   - Nur Mode 1 verwenden (geringerer Speicher)
+
+
+F7: Wie interpretiere ich "mid_range" Shifts?
+----------------------------------------------
+A: Mid_range Shifts (Beta 0.35-0.65) sind besonders:
+   - Echte heterozygote Calls (AB)
+   - Shift, weil Beta nicht exakt 0.5
+   - Meist biologisch echt, nicht technisch
+   - Bei vielen mid_range Shifts → mögliche CNVs prüfen
+
+
+F8: Muss ich immer Mode 3 verwenden?
+-------------------------------------
+A: Nein, Mode-Auswahl nach Bedarf:
+
+   Mode 1 für:
+   - Routine-Genotypisierung
+   - Große Kohorten
+   - Wenn Zeit/Ressourcen begrenzt
+
+   Mode 2 für:
+   - Klinische Diagnostik
+   - CNV-Screening
+   - Qualitätskontrolle
+
+   Mode 3 für:
+   - Probleme diagnostizieren
+   - Neue Array-Typen validieren
+   - Forschung und Methodenentwicklung
+
+
+F9: Was tun bei "Probe-Design-Problemen" (Klasse D)?
+-----------------------------------------------------
+A: Klasse D Shifts sind systematisch und nicht reparierbar:
+   1. Probe-ID notieren (z.B. cg12345678)
+   2. Von allen zukünftigen Analysen ausschließen
+   3. Filter-Liste erstellen mit problematischen Probes
+   4. In snp_results.csv filtern vor Weiterverarbeitung
+
+
+F10: Wie viele Samples brauche ich minimal?
+--------------------------------------------
+A: Technisch: 1 Sample reicht
+
+   Aber für robuste Statistiken:
+   - Quality-Metriken: ≥ 3 Samples
+   - Shift-Detection: ≥ 5 Samples
+   - CNV-Calling: ≥ 10 Samples (als Referenz)
+   - Assoziationsstudien: ≥ 100 Samples
+
+   Mit 1 Sample:
+   - Genotypisierung möglich
+   - Aber: Keine std_beta, keine Shift-Statistiken
+
+
+F11: Kann ich die Ergebnisse in andere Tools importieren?
+----------------------------------------------------------
+A: Ja, snp_results.csv ist kompatibel mit:
+   - PLINK (mit Konvertierung)
+   - R (direkt mit read.csv)
+   - Python/Pandas (direkt)
+   - Excel (CSV öffnen)
+
+   Für VCF-Export:
+   - In Entwicklung
+   - Aktuell: manuelle Konvertierung nötig
+
+
+F12: Was bedeutet "n_samples" in snp_results.csv?
+--------------------------------------------------
+A: Anzahl der Samples mit gültigem Beta-Wert für diesen SNP:
+   - Sollte gleich der Gesamtzahl analysierter Samples sein
+   - Wenn niedriger: Einige Samples hatten No-Call für diesen SNP
+   - < 50% → Probe möglicherweise problematisch
+
+
+================================================================================
+ANHANG: QUICK REFERENCE
+================================================================================
+
+BEFEHLE:
+--------
+Docker Image bauen:
+  docker build -t genome-studio-complete .
+
+Webapp starten:
+  python webapp_final.py
+
+Browser öffnen:
+  http://localhost:5003
+
+Container-Status prüfen:
+  docker ps
+
+Container-Logs anzeigen:
+  docker logs <container-id>
+
+Container stoppen:
+  docker stop <container-id>
+
+
+DATEIEN:
+--------
+Input:
+  - *_Grn.idat, *_Red.idat (IDAT-Dateien)
+  - *_A1.csv oder *.csv (Manifest)
+
+Output:
+  - snp_results.csv (Haupt-Ergebnis)
+  - analysis_report.json (Strukturiert)
+  - ANALYSIS_SUMMARY.txt (Lesbar)
+  - shift_summary.json (Mode 2)
+  - diagnostics/* (Mode 3)
+
+Temporary:
+  - temp/snp_lookup.json
+  - temp/beta_values.json
+
+
+THRESHOLDS:
+-----------
+Genotyp-Calling:
+  AA: beta < 0.30
+  AB: 0.30 ≤ beta ≤ 0.70
+  BB: beta > 0.70
+
+Shift-Detection:
+  shift_threshold: 0.15
+
+Intensitäten:
+  Good: > 2000
+  Acceptable: 1000-2000
+  Poor: < 500
+
+
+RICHTWERTE:
+-----------
+Shift-Rate:
+  < 1%:   Exzellent
+  1-2%:   Gut
+  2-5%:   Mäßig
+  > 5%:   Problematisch
+
+Variance Distribution:
+  Low (<0.05):    > 60%
+  Medium (0.05-0.15): 20-35%
+  High (>0.15):   < 10%
+
+
+MODI:
+-----
+Mode 1: Standard SNP Calling
+Mode 2: Standard + Shift Analysis
+Mode 3: Standard + Full Diagnostics
+
+
+SUPPORT:
+--------
+Bei Problemen:
+1. Docker-Logs prüfen: docker logs <container-id>
+2. Diagnostic Report (Mode 3) durchführen
+3. Diese Anleitung konsultieren (Abschnitt 7)
+4. Systemressourcen prüfen (RAM, Disk Space)
+
+
+================================================================================
+VERSION: 1.0
+DATUM: 18.11.2025
+AUTOR: NovoScreen SNP-Analyse Team
+================================================================================

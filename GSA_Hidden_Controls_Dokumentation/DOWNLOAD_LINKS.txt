@@ -1,0 +1,85 @@
+═══════════════════════════════════════════════════════════════════════════════
+ILLUMINA GSA-24v3 - DOWNLOAD-LINKS KOMPAKT
+═══════════════════════════════════════════════════════════════════════════════
+
+Erstellt: 26.01.2026
+Zweck: Schnelle Übersicht aller wichtigen Download-Links
+
+═══════════════════════════════════════════════════════════════════════════════
+OFFIZIELLE ILLUMINA DOWNLOADS
+═══════════════════════════════════════════════════════════════════════════════
+
+1. GSA-24v3 PRODUKTSEITE
+   https://www.illumina.com/products/by-type/microarray-kits/infinium-global-screening.html
+
+2. ILLUMINA SUPPORT PORTAL
+   https://support.illumina.com/
+
+3. ARRAY DOWNLOADS (MANIFESTS, SOFTWARE)
+   https://support.illumina.com/array/downloads.html
+
+4. GSA DATA SHEET (PDF)
+   https://www.illumina.com/content/dam/illumina-marketing/documents/products/datasheets/infinium-global-screening-array-24-data-sheet-370-2016-016.pdf
+
+5. GENOMESTUDIO SOFTWARE
+   https://support.illumina.com/array/array_software/genomestudio.html
+   (Requires MyIllumina Account)
+
+6. TECHNICAL NOTES
+   https://www.illumina.com/science/technology/microarray/infinium-technical-notes.html
+
+═══════════════════════════════════════════════════════════════════════════════
+THIRD-PARTY TOOLS (GITHUB)
+═══════════════════════════════════════════════════════════════════════════════
+
+1. MEPYLOME (IDAT Parser)
+   https://github.com/brj0/mepylome
+   Installation: pip install mepylome
+
+2. METHYLPREP (Alternative IDAT Parser)
+   https://github.com/FoxoTech/methylprep
+   Installation: pip install methylprep
+
+3. BEADARRAYFILES (Illumina Official)
+   https://github.com/Illumina/BeadArrayFiles
+   Installation: pip install git+https://github.com/Illumina/BeadArrayFiles.git
+
+═══════════════════════════════════════════════════════════════════════════════
+PYTHON PACKAGES (PyPI)
+═══════════════════════════════════════════════════════════════════════════════
+
+pip install mepylome
+pip install methylprep
+pip install numpy==1.24.3
+pip install pandas==2.0.3
+pip install scipy==1.11.1
+
+═══════════════════════════════════════════════════════════════════════════════
+WISSENSCHAFTLICHE LITERATUR
+═══════════════════════════════════════════════════════════════════════════════
+
+1. PUBMED
+   https://pubmed.ncbi.nlm.nih.gov/
+   Suche: "Global Screening Array Illumina"
+
+2. GOOGLE SCHOLAR
+   https://scholar.google.com/
+   Suche: "GSA-24v3 genotyping"
+
+═══════════════════════════════════════════════════════════════════════════════
+DOKUMENTE IN DIESEM ORDNER
+═══════════════════════════════════════════════════════════════════════════════
+
+Lokal verfügbar:
+- README_ORDNER_INDEX.txt (Index)
+- GSA_HIDDEN_CONTROLS_QUELLEN.txt (Hauptdokumentation)
+- OFFIZIELLE_ILLUMINA_RESSOURCEN.txt (Detaillierte Links)
+- DOWNLOAD_LINKS.txt (Diese Datei)
+- gsa_hidden_controls_extractor.py (Code)
+- step18_advanced_reagent_detection.py (Code)
+- step25_pre_hybridization_qc.py (Code)
+- PRE_HYBRIDIZATION_DETECTION_CONCEPT.md (Konzept)
+
+═══════════════════════════════════════════════════════════════════════════════
+ENDE
+═══════════════════════════════════════════════════════════════════════════════

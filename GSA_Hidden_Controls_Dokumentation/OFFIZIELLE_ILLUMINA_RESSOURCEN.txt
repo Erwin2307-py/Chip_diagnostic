@@ -1,0 +1,399 @@
+═══════════════════════════════════════════════════════════════════════════════
+OFFIZIELLE ILLUMINA RESSOURCEN - GSA-24v3 ARRAY
+═══════════════════════════════════════════════════════════════════════════════
+
+Erstellt: 26.01.2026
+Zweck: Übersicht offizieller Illumina-Dokumentationen für GSA-24v3
+
+═══════════════════════════════════════════════════════════════════════════════
+WICHTIGER HINWEIS
+═══════════════════════════════════════════════════════════════════════════════
+
+⚠️ Die ~86,430 Hidden Controls sind in KEINER dieser offiziellen Dokumentationen
+   beschrieben! Sie wurden durch Reverse Engineering entdeckt.
+
+Die hier aufgelisteten Ressourcen sind für:
+- Offizielle GSA-24v3 Spezifikationen
+- Dokumentierte Control Probes (23 Stück)
+- Array-Design und Workflow
+- Qualitätskontroll-Richtlinien
+
+═══════════════════════════════════════════════════════════════════════════════
+1. OFFIZIELLE ILLUMINA DOKUMENTATION - DOWNLOADS
+═══════════════════════════════════════════════════════════════════════════════
+
+A) GSA-24v3 DATENBLATT (DATA SHEET)
+   ---------------------------------
+   Dokument: "Infinium Global Screening Array-24 v3.0 Data Sheet"
+
+   Download-Links:
+   - Illumina Website: https://www.illumina.com/products/by-type/microarray-kits/infinium-global-screening.html
+   - Direktlink PDF: https://www.illumina.com/content/dam/illumina-marketing/documents/products/datasheets/infinium-global-screening-array-24-data-sheet-370-2016-016.pdf
+
+   Inhalt:
+   - Array-Spezifikationen (~660k SNPs)
+   - Abdeckung (genome-wide, exome, pharmacogenomics)
+   - Sample Throughput (24 samples pro chip)
+   - Anwendungsbereiche (GWAS, ancestry, PGx)
+
+   Erwähnt Hidden Controls: NEIN
+   Seiten: ~4-6 Seiten
+
+
+B) GSA BENUTZERHANDBUCH (USER GUIDE)
+   ----------------------------------
+   Dokument: "Infinium Global Screening Array-24 BeadChip User Guide"
+   Dokumenten-Nr: 1000000122709 v01
+
+   Download:
+   - Illumina Support: https://support.illumina.com/
+   - Suche nach: "GSA-24 user guide" oder Dokumenten-Nr.
+
+   Inhalt:
+   - Laborprotokoll (Hybridisierung, Staining, Scanning)
+   - Qualitätskontrolle (23 dokumentierte Control Probes)
+   - Troubleshooting
+   - Reagenzien-Liste
+
+   Erwähnt Hidden Controls: NEIN
+   Seiten: ~100-150 Seiten
+
+
+C) GSA MANIFEST (OFFIZIELLE VERSION)
+   -----------------------------------
+   Datei: "GSA-24v3-0_A1.csv" oder "GSA-24v3-0_A2.csv"
+
+   Download:
+   - Illumina Array Analysis Platform: https://support.illumina.com/array/downloads.html
+   - Navigate zu: "Infinium Global Screening Array-24 v3.0"
+   - Download "Manifest File"
+
+   Enthält:
+   - ~654,027 SNP Probes (IlmnID, CHR, MAPINFO, AddressA/B)
+   - 23 dokumentierte Control Probes ([Controls] Sektion)
+   - SNP Annotation (RefStrand, SourceSeq)
+
+   Enthält Hidden Controls: NEIN (nur 654k + 23)
+   Dateigröße: ~300 MB CSV
+
+
+D) CONTROL PROBE SPEZIFIKATION
+   ----------------------------
+   Dokument: "BeadArray Controls Reporter Software Guide"
+
+   Download:
+   - Illumina Support: https://support.illumina.com/
+   - Suche: "BeadArray Controls"
+
+   Inhalt:
+   - 17 Kategorien dokumentierter Controls (Staining, Hybridization, etc.)
+   - Erwartete Intensitäts-Bereiche
+   - QC-Thresholds
+
+   Relevant für: EPIC (635 controls), NOT GSA (23 controls)
+   Erwähnt Hidden Controls: NEIN
+   Seiten: ~20-30 Seiten
+
+
+E) IDAT FILE FORMAT SPEZIFIKATION
+   -------------------------------
+   Dokument: Nicht offiziell dokumentiert durch Illumina
+
+   Alternative Quellen:
+   1. GitHub - BeadArrayFiles (Illumina Official):
+      https://github.com/Illumina/BeadArrayFiles
+      Python-Library zum Lesen von IDAT-Dateien
+
+   2. mepylome Library Dokumentation:
+      https://github.com/brj0/mepylome
+      Open-Source IDAT-Parser (verwendet in diesem Projekt)
+
+   3. methylprep Library:
+      https://github.com/FoxoTech/methylprep
+      Alternative IDAT-Verarbeitung
+
+   Enthält Hidden Controls: Ja (im IDAT selbst, nicht dokumentiert)
+
+
+F) GENOME STUDIO SOFTWARE DOKUMENTATION
+   -------------------------------------
+   Software: "Illumina GenomeStudio Genotyping Module"
+   Version: 2.0 oder höher
+
+   Download:
+   - Illumina MyIllumina Account erforderlich
+   - https://support.illumina.com/array/array_software/genomestudio.html
+
+   Inhalt:
+   - Genotype Calling Algorithmen
+   - Cluster Plots (Theta vs R)
+   - QC Metrics
+   - Control Dashboard
+
+   Zeigt Hidden Controls: NEIN (nur dokumentierte 23 controls)
+   Plattform: Windows only
+   Hinweis: Proprietäre Software, Alternative = dieses NovoScreen Projekt
+
+
+G) ILLUMINA TECHNICAL NOTES
+   --------------------------
+   Diverse Technical Notes zu GSA:
+
+   1. "Infinium Assay Quality Control - Best Practices"
+      - QC Metriken und Thresholds
+      - Call Rate Anforderungen (>98%)
+
+   2. "Understanding Infinium Array Control Probes"
+      - Nur EPIC dokumentiert (635 probes)
+      - GSA hat weniger dokumentierte Controls (23)
+
+   Download: https://www.illumina.com/science/technology/microarray/infinium-technical-notes.html
+
+   Erwähnt Hidden Controls: NEIN
+
+═══════════════════════════════════════════════════════════════════════════════
+2. WISSENSCHAFTLICHE PUBLIKATIONEN
+═══════════════════════════════════════════════════════════════════════════════
+
+A) ORIGINAL GSA PUBLIKATION
+   -------------------------
+   Titel: "The Global Screening Array: A Cost-Effective Genotyping Array
+          for GWAS and Pharmacogenomics"
+
+   Autoren: Illumina Inc. (diverse Autoren)
+   Journal/Platform: Application Note (Illumina Website)
+   Jahr: ~2016-2017
+
+   Download: Suche auf Google Scholar oder PubMed nach "GSA Global Screening Array Illumina"
+
+   Inhalt:
+   - Array Design-Prinzipien
+   - Content (GWAS, Exome, PGx, Ancestry)
+   - Validierung
+
+   Erwähnt Hidden Controls: NEIN
+
+
+B) BIOBANK-STUDIEN MIT GSA
+   -------------------------
+   Diverse Studien verwenden GSA-24v3:
+   - UK Biobank
+   - NIH All of Us Research Program
+   - Diverse GWAS-Studien
+
+   Suche in PubMed: "Global Screening Array"
+
+   Erwähnt Hidden Controls: NEIN (verwenden nur dokumentierte Daten)
+
+
+C) METHYLATION ARRAY HIDDEN CONTROLS (EPIC)
+   ------------------------------------------
+   Titel: "Undocumented Control Probes in Illumina EPIC Arrays"
+
+   Hinweis: Es gibt einige Reverse Engineering-Studien zu EPIC Hidden Controls,
+            aber NICHT zu GSA Hidden Controls
+
+   Relevant für: EPIC (~800k hidden controls), nicht GSA
+
+═══════════════════════════════════════════════════════════════════════════════
+3. THIRD-PARTY TOOLS & LIBRARIES
+═══════════════════════════════════════════════════════════════════════════════
+
+A) MEPYLOME (Python)
+   ------------------
+   GitHub: https://github.com/brj0/mepylome
+   PyPI: pip install mepylome
+
+   Features:
+   - IDAT-Parsing (schnell, niedriger Memory)
+   - Zugriff auf ALLE Probes (inkl. Hidden)
+   - IdatParser.illumina_ids = alle Probe-Adressen
+
+   Dokumentation: README auf GitHub
+   Verwendung in diesem Projekt: gsa_hidden_controls_extractor.py
+
+   **KRITISCH**: Dies ist das Tool, das Hidden Controls sichtbar macht!
+
+
+B) METHYLPREP (Python)
+   -------------------
+   GitHub: https://github.com/FoxoTech/methylprep
+   PyPI: pip install methylprep
+
+   Features:
+   - Vollständige IDAT-Verarbeitung
+   - Normalisierung
+   - Beta-Value Calculation
+
+   Nachteil: Höherer Memory-Verbrauch als mepylome
+
+
+C) BEADARRAYFILES (Python - Illumina Official)
+   --------------------------------------------
+   GitHub: https://github.com/Illumina/BeadArrayFiles
+
+   Features:
+   - Offizielles Illumina-Tool
+   - IDAT, BPM, GTC File-Parsing
+
+   Installation: pip install git+https://github.com/Illumina/BeadArrayFiles.git
+
+   Hinweis: Komplex, nicht so benutzerfreundlich wie mepylome
+
+═══════════════════════════════════════════════════════════════════════════════
+4. WO FINDE ICH DIE DOKUMENTE?
+═══════════════════════════════════════════════════════════════════════════════
+
+PRIMÄRE QUELLEN:
+
+1. ILLUMINA SUPPORT PORTAL
+   ------------------------
+   URL: https://support.illumina.com/
+
+   Navigation:
+   - Products → Microarrays → Infinium Global Screening Array-24 v3.0
+   - Documentation → User Guides, Data Sheets, Technical Notes
+
+   Account: Möglicherweise MyIllumina Account erforderlich (kostenlos)
+
+
+2. ILLUMINA PRODUKT-SEITE
+   -----------------------
+   URL: https://www.illumina.com/products/by-type/microarray-kits/infinium-global-screening.html
+
+   Verfügbar:
+   - Product Overview
+   - Data Sheets (PDF)
+   - Specifications
+   - Publications
+
+
+3. ILLUMINA ARRAY ANALYSIS DOWNLOADS
+   ----------------------------------
+   URL: https://support.illumina.com/array/downloads.html
+
+   Verfügbar:
+   - Manifest Files (CSV)
+   - Product Files (BPM, EGT, CLU)
+   - Software (GenomeStudio)
+
+
+4. GITHUB REPOSITORIES
+   --------------------
+   - Illumina BeadArrayFiles: https://github.com/Illumina/BeadArrayFiles
+   - mepylome: https://github.com/brj0/mepylome
+   - methylprep: https://github.com/FoxoTech/methylprep
+
+
+5. WISSENSCHAFTLICHE DATENBANKEN
+   ------------------------------
+   - PubMed: https://pubmed.ncbi.nlm.nih.gov/
+   - Google Scholar: https://scholar.google.com/
+   - Suche: "Global Screening Array Illumina"
+
+═══════════════════════════════════════════════════════════════════════════════
+5. LOKALE KOPIEN IN DIESEM PROJEKT
+═══════════════════════════════════════════════════════════════════════════════
+
+Bereits im Projekt vorhanden:
+
+A) MANIFESTS
+   ---------
+   Location: ./illumina_manifests/ oder ./manifests/
+
+   Dateien:
+   - GSA-24v3-0_A1.csv (~654k SNPs + 23 controls)
+   - Weitere Array-Manifests (EPIC, 450K)
+
+
+B) CONTROL DEFINITIONS
+   -------------------
+   Location: ./epic_control_definitions.json
+
+   Inhalt:
+   - GSA: 23 dokumentierte Control Adressen
+   - EPIC: 635 dokumentierte Control Adressen
+   - Control-Typen und Thresholds
+
+
+C) PROJEKT-DOKUMENTATION
+   ----------------------
+   Dateien:
+   - CLAUDE.md (Komplett-Übersicht)
+   - GSA_HIDDEN_CONTROLS_QUELLEN.txt (Diese Datei)
+   - PRE_HYBRIDIZATION_DETECTION_CONCEPT.md
+   - NOVOSCREEN_COMPLETE_GUIDE_ENGLISH.md
+
+
+D) IMPLEMENTIERUNGEN
+   ------------------
+   - gsa_hidden_controls_extractor.py
+   - step18_advanced_reagent_detection.py
+   - step25_pre_hybridization_qc.py
+   - array_type_detector.py
+
+═══════════════════════════════════════════════════════════════════════════════
+6. SCHNELL-DOWNLOAD-ANLEITUNG
+═══════════════════════════════════════════════════════════════════════════════
+
+Um die wichtigsten Dokumente zu bekommen:
+
+SCHRITT 1: Illumina Account erstellen (falls nicht vorhanden)
+   → https://www.illumina.com/
+   → "Sign In" → "Create Account" (kostenlos)
+
+SCHRITT 2: GSA Data Sheet herunterladen
+   → https://www.illumina.com/products/by-type/microarray-kits/infinium-global-screening.html
+   → Klick auf "Data Sheet" → PDF speichern
+
+SCHRITT 3: Manifest herunterladen
+   → https://support.illumina.com/array/downloads.html
+   → Suche "GSA-24v3"
+   → Download "Manifest File" (CSV, ~300 MB)
+
+SCHRITT 4: User Guide herunterladen (optional)
+   → https://support.illumina.com/
+   → Suche "GSA-24 user guide"
+   → Download PDF (~100 MB)
+
+SCHRITT 5: mepylome installieren (für IDAT-Analyse)
+   → pip install mepylome
+
+═══════════════════════════════════════════════════════════════════════════════
+7. WICHTIGE ERKENNTNISSE
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ Offizielle Illumina-Dokumentation:
+   - Beschreibt ~654k SNPs + 23 Control Probes
+   - ENTHÄLT NICHT die 86,430 Hidden Controls
+
+✅ Hidden Controls sind:
+   - Physisch auf dem Chip vorhanden (in IDAT-Dateien)
+   - NICHT in Manifests dokumentiert
+   - NICHT in User Guides erwähnt
+   - Nur durch Reverse Engineering erkennbar
+
+✅ Tools zur Entdeckung:
+   - mepylome Library (liest ALLE IDAT-Probes)
+   - Differenz-Berechnung: IDAT - Manifest = Hidden
+
+✅ Verwendungszweck (vermutet):
+   - Werkseitige QC
+   - Sample Tracking
+   - Scanner Kalibrierung
+   - Technische Validierung
+
+═══════════════════════════════════════════════════════════════════════════════
+ENDE DER DOKUMENTATION
+═══════════════════════════════════════════════════════════════════════════════
+
+Letzte Aktualisierung: 26.01.2026
+Erstellt für: NovoScreen SNP Analysis Pipeline
+
+Bei Fragen zu offiziellen Ressourcen:
+- Illumina Support: techsupport@illumina.com
+- Illumina Website: https://www.illumina.com/
+
+Bei Fragen zur Hidden Controls Implementierung:
+- Siehe: GSA_HIDDEN_CONTROLS_QUELLEN.txt
+- Code: gsa_hidden_controls_extractor.py

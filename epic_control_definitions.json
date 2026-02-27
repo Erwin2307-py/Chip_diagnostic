@@ -1,0 +1,4127 @@
+{
+  "_description": "EPIC Control Probe Definitions - Universal fallback for all Illumina arrays",
+  "_source": "EPIC-8v2-0_A1.csv [Controls] Section (Illumina)",
+  "_usage": "Used when manifest has no [Controls] section or as reference for QC thresholds",
+  "control_types": {
+    "Staining": {
+      "description": "Monitors staining efficiency (DNP/Biotin)",
+      "expected_channel": {
+        "DNP": "Red",
+        "Biotin": "Green"
+      },
+      "thresholds": {
+        "High": {
+          "min": 5000,
+          "expected": 10000,
+          "fail_below": 3000
+        },
+        "Bgnd": {
+          "max": 1000,
+          "warning_above": 500
+        }
+      }
+    },
+    "Extension": {
+      "description": "Monitors single-base extension efficiency (A/T/C/G)",
+      "expected_channel": {
+        "A": "Red",
+        "T": "Red",
+        "C": "Green",
+        "G": "Green"
+      },
+      "thresholds": {
+        "min": 3000,
+        "expected": 8000,
+        "fail_below": 2000
+      }
+    },
+    "Hybridization": {
+      "description": "Monitors hybridization efficiency at different levels",
+      "thresholds": {
+        "High": {
+          "min": 8000,
+          "expected": 15000,
+          "fail_below": 5000
+        },
+        "Medium": {
+          "min": 3000,
+          "expected": 6000,
+          "fail_below": 2000
+        },
+        "Low": {
+          "min": 500,
+          "expected": 2000,
+          "fail_below": 200
+        }
+      }
+    },
+    "Target Removal": {
+      "description": "Monitors target removal efficiency",
+      "thresholds": {
+        "min": 500,
+        "expected": 2000
+      }
+    },
+    "Stringency": {
+      "description": "Monitors stringency wash (Perfect Match vs Mismatch)",
+      "thresholds": {
+        "PM": {
+          "min": 3000,
+          "expected": 8000
+        },
+        "MM": {
+          "max": 2000,
+          "warning_above": 1000
+        }
+      },
+      "ratio_check": "PM should be significantly higher than MM"
+    },
+    "Non-Specific Binding": {
+      "description": "Monitors background binding (NSB)",
+      "thresholds": {
+        "max": 1000,
+        "warning_above": 500,
+        "expected": 200
+      }
+    },
+    "Non-Polymorphic": {
+      "description": "Monitors non-polymorphic sites (NP)",
+      "expected_channel": {
+        "A": "Red",
+        "T": "Red",
+        "C": "Green",
+        "G": "Green"
+      },
+      "thresholds": {
+        "min": 3000,
+        "expected": 8000,
+        "fail_below": 2000
+      }
+    },
+    "Restoration": {
+      "description": "Monitors restoration step",
+      "thresholds": {
+        "min": 1000,
+        "expected": 3000,
+        "fail_below": 500
+      }
+    },
+    "Negative": {
+      "description": "Background/noise controls (no signal expected)",
+      "thresholds": {
+        "max": 500,
+        "warning_above": 300,
+        "expected": 100
+      }
+    },
+    "Bisulfite Conversion I": {
+      "description": "Monitors bisulfite conversion efficiency (Type I probes)",
+      "thresholds": {
+        "min": 3000,
+        "expected": 8000
+      }
+    },
+    "Bisulfite Conversion II": {
+      "description": "Monitors bisulfite conversion efficiency (Type II probes)",
+      "thresholds": {
+        "min": 3000,
+        "expected": 8000
+      }
+    },
+    "Specificity I": {
+      "description": "Monitors assay specificity (Type I - GT Mismatch)",
+      "thresholds": {
+        "PM": {
+          "min": 3000
+        },
+        "MM": {
+          "max": 2000
+        }
+      }
+    },
+    "Specificity II": {
+      "description": "Monitors assay specificity (Type II)",
+      "thresholds": {
+        "min": 3000,
+        "expected": 8000
+      }
+    },
+    "Normalization": {
+      "description": "Normalization controls (NORM_A/T/C/G)",
+      "expected_channel": {
+        "A": "Red",
+        "T": "Red",
+        "C": "Green",
+        "G": "Green"
+      },
+      "thresholds": {
+        "min": 3000,
+        "expected": 8000
+      }
+    }
+  },
+  "epic_control_addresses": [
+    {
+      "address": 21630339,
+      "control_type": "STAINING",
+      "color": "-99",
+      "extended_type": "DNP(20K)"
+    },
+    {
+      "address": 24669308,
+      "control_type": "STAINING",
+      "color": "-99",
+      "extended_type": "Biotin(5K)"
+    },
+    {
+      "address": 27630314,
+      "control_type": "STAINING",
+      "color": "Red",
+      "extended_type": "DNP (High)"
+    },
+    {
+      "address": 34648333,
+      "control_type": "STAINING",
+      "color": "Blue",
+      "extended_type": "Biotin (Bkg)"
+    },
+    {
+      "address": 41666334,
+      "control_type": "STAINING",
+      "color": "Green",
+      "extended_type": "Biotin (High)"
+    },
+    {
+      "address": 43603326,
+      "control_type": "STAINING",
+      "color": "Purple",
+      "extended_type": "DNP (Bkg)"
+    },
+    {
+      "address": 12719506,
+      "control_type": "EXTENSION",
+      "color": "Blue",
+      "extended_type": "Extension (G)"
+    },
+    {
+      "address": 21752326,
+      "control_type": "EXTENSION",
+      "color": "Purple",
+      "extended_type": "Extension (T)"
+    },
+    {
+      "address": 63642461,
+      "control_type": "EXTENSION",
+      "color": "Red",
+      "extended_type": "Extension (A)"
+    },
+    {
+      "address": 74666473,
+      "control_type": "EXTENSION",
+      "color": "Green",
+      "extended_type": "Extension (C)"
+    },
+    {
+      "address": 21771417,
+      "control_type": "HYBRIDIZATION",
+      "color": "Black",
+      "extended_type": "Hyb (Low)"
+    },
+    {
+      "address": 39782321,
+      "control_type": "HYBRIDIZATION",
+      "color": "Blue",
+      "extended_type": "Hyb (Medium)"
+    },
+    {
+      "address": 28684356,
+      "control_type": "HYBRIDIZATION",
+      "color": "Green",
+      "extended_type": "Hyb (High)"
+    },
+    {
+      "address": 39773404,
+      "control_type": "TARGET REMOVAL",
+      "color": "Green",
+      "extended_type": "Target Removal 1"
+    },
+    {
+      "address": 42790394,
+      "control_type": "TARGET REMOVAL",
+      "color": "Blue",
+      "extended_type": "Target Removal 2"
+    },
+    {
+      "address": 22795447,
+      "control_type": "BISULFITE CONVERSION I",
+      "color": "Green",
+      "extended_type": "BS Conversion I-C1"
+    },
+    {
+      "address": 56682500,
+      "control_type": "BISULFITE CONVERSION I",
+      "color": "Lime",
+      "extended_type": "BS Conversion I-C2"
+    },
+    {
+      "address": 54705438,
+      "control_type": "BISULFITE CONVERSION I",
+      "color": "Purple",
+      "extended_type": "BS Conversion I-C3"
+    },
+    {
+      "address": 49720470,
+      "control_type": "BISULFITE CONVERSION I",
+      "color": "Red",
+      "extended_type": "BS Conversion I-C4"
+    },
+    {
+      "address": 26725400,
+      "control_type": "BISULFITE CONVERSION I",
+      "color": "Tomato",
+      "extended_type": "BS Conversion I-C5"
+    },
+    {
+      "address": 24637490,
+      "control_type": "BISULFITE CONVERSION I",
+      "color": "Blue",
+      "extended_type": "BS Conversion I-U1"
+    },
+    {
+      "address": 33665449,
+      "control_type": "BISULFITE CONVERSION I",
+      "color": "Cyan",
+      "extended_type": "BS Conversion I-U2"
+    },
+    {
+      "address": 57693375,
+      "control_type": "BISULFITE CONVERSION I",
+      "color": "Orange",
+      "extended_type": "BS Conversion I-U3"
+    },
+    {
+      "address": 15700381,
+      "control_type": "BISULFITE CONVERSION I",
+      "color": "Gold",
+      "extended_type": "BS Conversion I-U4"
+    },
+    {
+      "address": 33635504,
+      "control_type": "BISULFITE CONVERSION I",
+      "color": "Yellow",
+      "extended_type": "BS Conversion I-U5"
+    },
+    {
+      "address": 43720395,
+      "control_type": "BISULFITE CONVERSION II",
+      "color": "Purple",
+      "extended_type": "BS Conversion II-1"
+    },
+    {
+      "address": 70664314,
+      "control_type": "BISULFITE CONVERSION II",
+      "color": "Red",
+      "extended_type": "BS Conversion II-2"
+    },
+    {
+      "address": 71718498,
+      "control_type": "BISULFITE CONVERSION II",
+      "color": "Tomato",
+      "extended_type": "BS Conversion II-3"
+    },
+    {
+      "address": 12722428,
+      "control_type": "BISULFITE CONVERSION II",
+      "color": "Tomato",
+      "extended_type": "BS Conversion II-4"
+    },
+    {
+      "address": 65735497,
+      "control_type": "SPECIFICITY I",
+      "color": "Green",
+      "extended_type": "GT Mismatch 1 (PM)"
+    },
+    {
+      "address": 51804467,
+      "control_type": "SPECIFICITY I",
+      "color": "LimeGreen",
+      "extended_type": "GT Mismatch 2 (PM)"
+    },
+    {
+      "address": 61624401,
+      "control_type": "SPECIFICITY I",
+      "color": "Lime",
+      "extended_type": "GT Mismatch 3 (PM)"
+    },
+    {
+      "address": 50611399,
+      "control_type": "SPECIFICITY I",
+      "color": "Blue",
+      "extended_type": "GT Mismatch 1 (MM)"
+    },
+    {
+      "address": 30684480,
+      "control_type": "SPECIFICITY I",
+      "color": "SkyBlue",
+      "extended_type": "GT Mismatch 2 (MM)"
+    },
+    {
+      "address": 28649458,
+      "control_type": "SPECIFICITY I",
+      "color": "Cyan",
+      "extended_type": "GT Mismatch 3 (MM)"
+    },
+    {
+      "address": 46779338,
+      "control_type": "SPECIFICITY I",
+      "color": "Purple",
+      "extended_type": "GT Mismatch 4 (PM)"
+    },
+    {
+      "address": 59783305,
+      "control_type": "SPECIFICITY I",
+      "color": "Red",
+      "extended_type": "GT Mismatch 5 (PM)"
+    },
+    {
+      "address": 28618334,
+      "control_type": "SPECIFICITY I",
+      "color": "Tomato",
+      "extended_type": "GT Mismatch 6 (PM)"
+    },
+    {
+      "address": 51745378,
+      "control_type": "SPECIFICITY I",
+      "color": "Orange",
+      "extended_type": "GT Mismatch 4 (MM)"
+    },
+    {
+      "address": 65797428,
+      "control_type": "SPECIFICITY I",
+      "color": "Gold",
+      "extended_type": "GT Mismatch 5 (MM)"
+    },
+    {
+      "address": 52712334,
+      "control_type": "SPECIFICITY I",
+      "color": "Yellow",
+      "extended_type": "GT Mismatch 6 (MM)"
+    },
+    {
+      "address": 29662396,
+      "control_type": "SPECIFICITY II",
+      "color": "Purple",
+      "extended_type": "Specificity 1"
+    },
+    {
+      "address": 17661470,
+      "control_type": "SPECIFICITY II",
+      "color": "Red",
+      "extended_type": "Specificity 2"
+    },
+    {
+      "address": 34730329,
+      "control_type": "SPECIFICITY II",
+      "color": "Tomato",
+      "extended_type": "Specificity 3"
+    },
+    {
+      "address": 24701411,
+      "control_type": "NON-POLYMORPHIC",
+      "color": "Red",
+      "extended_type": "NP (A)"
+    },
+    {
+      "address": 18773482,
+      "control_type": "NON-POLYMORPHIC",
+      "color": "Purple",
+      "extended_type": "NP (T)"
+    },
+    {
+      "address": 23663352,
+      "control_type": "NON-POLYMORPHIC",
+      "color": "Green",
+      "extended_type": "NP (C)"
+    },
+    {
+      "address": 38796356,
+      "control_type": "NON-POLYMORPHIC",
+      "color": "Blue",
+      "extended_type": "NP (G)"
+    },
+    {
+      "address": 39623485,
+      "control_type": "NON-POLYMORPHIC",
+      "color": "-99",
+      "extended_type": "NP (G) 1"
+    },
+    {
+      "address": 55674478,
+      "control_type": "NON-POLYMORPHIC",
+      "color": "-99",
+      "extended_type": "NP (G) 2"
+    },
+    {
+      "address": 19625481,
+      "control_type": "NON-POLYMORPHIC",
+      "color": "-99",
+      "extended_type": "NP (G) 3"
+    },
+    {
+      "address": 47614409,
+      "control_type": "NON-POLYMORPHIC",
+      "color": "-99",
+      "extended_type": "NP (G) 4"
+    },
+    {
+      "address": 17667422,
+      "control_type": "NON-POLYMORPHIC",
+      "color": "-99",
+      "extended_type": "NP (G) 5"
+    },
+    {
+      "address": 10609447,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1286"
+    },
+    {
+      "address": 10627500,
+      "control_type": "NEGATIVE",
+      "color": "Purple",
+      "extended_type": "Negative 265"
+    },
+    {
+      "address": 10676356,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1284"
+    },
+    {
+      "address": 10731326,
+      "control_type": "NEGATIVE",
+      "color": "Olive",
+      "extended_type": "Negative 583"
+    },
+    {
+      "address": 10732387,
+      "control_type": "NEGATIVE",
+      "color": "Cyan",
+      "extended_type": "Negative 318"
+    },
+    {
+      "address": 10740401,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 855"
+    },
+    {
+      "address": 10744385,
+      "control_type": "NEGATIVE",
+      "color": "Cyan",
+      "extended_type": "Negative 558"
+    },
+    {
+      "address": 10760363,
+      "control_type": "NEGATIVE",
+      "color": "Orchid",
+      "extended_type": "Negative 598"
+    },
+    {
+      "address": 10768409,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1240"
+    },
+    {
+      "address": 10786458,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1200"
+    },
+    {
+      "address": 11678455,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 857"
+    },
+    {
+      "address": 11683376,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1153"
+    },
+    {
+      "address": 11773410,
+      "control_type": "NEGATIVE",
+      "color": "Purple",
+      "extended_type": "Negative 355"
+    },
+    {
+      "address": 11807451,
+      "control_type": "NEGATIVE",
+      "color": "Fuchsia",
+      "extended_type": "Negative 357"
+    },
+    {
+      "address": 12615373,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 858"
+    },
+    {
+      "address": 12676382,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1134"
+    },
+    {
+      "address": 12683388,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1119"
+    },
+    {
+      "address": 12760383,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1222"
+    },
+    {
+      "address": 12798434,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1107"
+    },
+    {
+      "address": 13614338,
+      "control_type": "NEGATIVE",
+      "color": "Violet",
+      "extended_type": "Negative 144"
+    },
+    {
+      "address": 13639467,
+      "control_type": "NEGATIVE",
+      "color": "Olive",
+      "extended_type": "Negative 343"
+    },
+    {
+      "address": 13666306,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1096"
+    },
+    {
+      "address": 13678432,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1269"
+    },
+    {
+      "address": 13730428,
+      "control_type": "NEGATIVE",
+      "color": "Silver",
+      "extended_type": "Negative 63"
+    },
+    {
+      "address": 13792480,
+      "control_type": "NEGATIVE",
+      "color": "Red",
+      "extended_type": "Negative 1"
+    },
+    {
+      "address": 14636449,
+      "control_type": "NEGATIVE",
+      "color": "Crimson",
+      "extended_type": "Negative 179"
+    },
+    {
+      "address": 14642466,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1256"
+    },
+    {
+      "address": 14667385,
+      "control_type": "NEGATIVE",
+      "color": "Aqua",
+      "extended_type": "Negative 107"
+    },
+    {
+      "address": 14678473,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1080"
+    },
+    {
+      "address": 14694306,
+      "control_type": "NEGATIVE",
+      "color": "Olive",
+      "extended_type": "Negative 223"
+    },
+    {
+      "address": 15664391,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1324"
+    },
+    {
+      "address": 15675471,
+      "control_type": "NEGATIVE",
+      "color": "Aqua",
+      "extended_type": "Negative 137"
+    },
+    {
+      "address": 15695478,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1160"
+    },
+    {
+      "address": 15719334,
+      "control_type": "NEGATIVE",
+      "color": "Fuchsia",
+      "extended_type": "Negative 477"
+    },
+    {
+      "address": 15727485,
+      "control_type": "NEGATIVE",
+      "color": "Teal",
+      "extended_type": "Negative 586"
+    },
+    {
+      "address": 15740334,
+      "control_type": "NEGATIVE",
+      "color": "Brown",
+      "extended_type": "Negative 484"
+    },
+    {
+      "address": 15760434,
+      "control_type": "NEGATIVE",
+      "color": "Cyan",
+      "extended_type": "Negative 18"
+    },
+    {
+      "address": 15769506,
+      "control_type": "NEGATIVE",
+      "color": "Maroon",
+      "extended_type": "Negative 545"
+    },
+    {
+      "address": 15797317,
+      "control_type": "NEGATIVE",
+      "color": "Purple",
+      "extended_type": "Negative 595"
+    },
+    {
+      "address": 16637360,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1151"
+    },
+    {
+      "address": 16703473,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1192"
+    },
+    {
+      "address": 16764335,
+      "control_type": "NEGATIVE",
+      "color": "Maroon",
+      "extended_type": "Negative 425"
+    },
+    {
+      "address": 16802409,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1194"
+    },
+    {
+      "address": 17606370,
+      "control_type": "NEGATIVE",
+      "color": "Gray",
+      "extended_type": "Negative 152"
+    },
+    {
+      "address": 17697426,
+      "control_type": "NEGATIVE",
+      "color": "Teal",
+      "extended_type": "Negative 46"
+    },
+    {
+      "address": 17728375,
+      "control_type": "NEGATIVE",
+      "color": "Orchid",
+      "extended_type": "Negative 58"
+    },
+    {
+      "address": 17791300,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1062"
+    },
+    {
+      "address": 17799458,
+      "control_type": "NEGATIVE",
+      "color": "Plum",
+      "extended_type": "Negative 576"
+    },
+    {
+      "address": 18622304,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 872"
+    },
+    {
+      "address": 18622361,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1275"
+    },
+    {
+      "address": 18641472,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1337"
+    },
+    {
+      "address": 18684312,
+      "control_type": "NEGATIVE",
+      "color": "Pink",
+      "extended_type": "Negative 330"
+    },
+    {
+      "address": 18717404,
+      "control_type": "NEGATIVE",
+      "color": "Red",
+      "extended_type": "Negative 61"
+    },
+    {
+      "address": 18727400,
+      "control_type": "NEGATIVE",
+      "color": "BlueViolet",
+      "extended_type": "Negative 232"
+    },
+    {
+      "address": 19642457,
+      "control_type": "NEGATIVE",
+      "color": "Cyan",
+      "extended_type": "Negative 228"
+    },
+    {
+      "address": 19659360,
+      "control_type": "NEGATIVE",
+      "color": "Silver",
+      "extended_type": "Negative 423"
+    },
+    {
+      "address": 19667322,
+      "control_type": "NEGATIVE",
+      "color": "Navy",
+      "extended_type": "Negative 50"
+    },
+    {
+      "address": 19746379,
+      "control_type": "NEGATIVE",
+      "color": "Yellow",
+      "extended_type": "Negative 74"
+    },
+    {
+      "address": 19769414,
+      "control_type": "NEGATIVE",
+      "color": "Silver",
+      "extended_type": "Negative 333"
+    },
+    {
+      "address": 20666345,
+      "control_type": "NEGATIVE",
+      "color": "Magenta",
+      "extended_type": "Negative 566"
+    },
+    {
+      "address": 20791303,
+      "control_type": "NEGATIVE",
+      "color": "Navy",
+      "extended_type": "Negative 170"
+    },
+    {
+      "address": 21603442,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1164"
+    },
+    {
+      "address": 21635460,
+      "control_type": "NEGATIVE",
+      "color": "Orange",
+      "extended_type": "Negative 550"
+    },
+    {
+      "address": 21643393,
+      "control_type": "NEGATIVE",
+      "color": "Orchid",
+      "extended_type": "Negative 478"
+    },
+    {
+      "address": 21703446,
+      "control_type": "NEGATIVE",
+      "color": "Fuchsia",
+      "extended_type": "Negative 87"
+    },
+    {
+      "address": 21704406,
+      "control_type": "NEGATIVE",
+      "color": "Gray",
+      "extended_type": "Negative 332"
+    },
+    {
+      "address": 21705378,
+      "control_type": "NEGATIVE",
+      "color": "Khaki",
+      "extended_type": "Negative 462"
+    },
+    {
+      "address": 21780347,
+      "control_type": "NEGATIVE",
+      "color": "Gray",
+      "extended_type": "Negative 182"
+    },
+    {
+      "address": 21787367,
+      "control_type": "NEGATIVE",
+      "color": "Red",
+      "extended_type": "Negative 151"
+    },
+    {
+      "address": 22601420,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1291"
+    },
+    {
+      "address": 22609385,
+      "control_type": "NEGATIVE",
+      "color": "Fuchsia",
+      "extended_type": "Negative 207"
+    },
+    {
+      "address": 22645364,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1213"
+    },
+    {
+      "address": 22667496,
+      "control_type": "NEGATIVE",
+      "color": "BlueViolet",
+      "extended_type": "Negative 112"
+    },
+    {
+      "address": 22674508,
+      "control_type": "NEGATIVE",
+      "color": "Violet",
+      "extended_type": "Negative 444"
+    },
+    {
+      "address": 22688305,
+      "control_type": "NEGATIVE",
+      "color": "Gold",
+      "extended_type": "Negative 461"
+    },
+    {
+      "address": 22694431,
+      "control_type": "NEGATIVE",
+      "color": "Lavender",
+      "extended_type": "Negative 409"
+    },
+    {
+      "address": 22705438,
+      "control_type": "NEGATIVE",
+      "color": "Gold",
+      "extended_type": "Negative 581"
+    },
+    {
+      "address": 23624465,
+      "control_type": "NEGATIVE",
+      "color": "Tan",
+      "extended_type": "Negative 339"
+    },
+    {
+      "address": 23631316,
+      "control_type": "NEGATIVE",
+      "color": "Violet",
+      "extended_type": "Negative 564"
+    },
+    {
+      "address": 23649302,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1198"
+    },
+    {
+      "address": 23713493,
+      "control_type": "NEGATIVE",
+      "color": "Lavender",
+      "extended_type": "Negative 379"
+    },
+    {
+      "address": 23716350,
+      "control_type": "NEGATIVE",
+      "color": "Plum",
+      "extended_type": "Negative 186"
+    },
+    {
+      "address": 23719447,
+      "control_type": "NEGATIVE",
+      "color": "Gold",
+      "extended_type": "Negative 101"
+    },
+    {
+      "address": 23740309,
+      "control_type": "NEGATIVE",
+      "color": "Magenta",
+      "extended_type": "Negative 596"
+    },
+    {
+      "address": 23760472,
+      "control_type": "NEGATIVE",
+      "color": "Khaki",
+      "extended_type": "Negative 432"
+    },
+    {
+      "address": 24683315,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1262"
+    },
+    {
+      "address": 24684310,
+      "control_type": "NEGATIVE",
+      "color": "Lavender",
+      "extended_type": "Negative 469"
+    },
+    {
+      "address": 24685437,
+      "control_type": "NEGATIVE",
+      "color": "Cyan",
+      "extended_type": "Negative 408"
+    },
+    {
+      "address": 24809342,
+      "control_type": "NEGATIVE",
+      "color": "Orange",
+      "extended_type": "Negative 580"
+    },
+    {
+      "address": 25621346,
+      "control_type": "NEGATIVE",
+      "color": "Pink",
+      "extended_type": "Negative 540"
+    },
+    {
+      "address": 25742329,
+      "control_type": "NEGATIVE",
+      "color": "Coral",
+      "extended_type": "Negative 367"
+    },
+    {
+      "address": 25758414,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1176"
+    },
+    {
+      "address": 26648509,
+      "control_type": "NEGATIVE",
+      "color": "Lavender",
+      "extended_type": "Negative 559"
+    },
+    {
+      "address": 26665427,
+      "control_type": "NEGATIVE",
+      "color": "Maroon",
+      "extended_type": "Negative 575"
+    },
+    {
+      "address": 26669386,
+      "control_type": "NEGATIVE",
+      "color": "Fuchsia",
+      "extended_type": "Negative 567"
+    },
+    {
+      "address": 26722464,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1193"
+    },
+    {
+      "address": 26728479,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1076"
+    },
+    {
+      "address": 26769463,
+      "control_type": "NEGATIVE",
+      "color": "Teal",
+      "extended_type": "Negative 556"
+    },
+    {
+      "address": 26770499,
+      "control_type": "NEGATIVE",
+      "color": "Lime",
+      "extended_type": "Negative 585"
+    },
+    {
+      "address": 27642486,
+      "control_type": "NEGATIVE",
+      "color": "Khaki",
+      "extended_type": "Negative 162"
+    },
+    {
+      "address": 27668419,
+      "control_type": "NEGATIVE",
+      "color": "Purple",
+      "extended_type": "Negative 475"
+    },
+    {
+      "address": 27672396,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1118"
+    },
+    {
+      "address": 27691388,
+      "control_type": "NEGATIVE",
+      "color": "Coral",
+      "extended_type": "Negative 487"
+    },
+    {
+      "address": 27722502,
+      "control_type": "NEGATIVE",
+      "color": "Aqua",
+      "extended_type": "Negative 77"
+    },
+    {
+      "address": 28631434,
+      "control_type": "NEGATIVE",
+      "color": "Teal",
+      "extended_type": "Negative 286"
+    },
+    {
+      "address": 28715352,
+      "control_type": "NEGATIVE",
+      "color": "Brown",
+      "extended_type": "Negative 4"
+    },
+    {
+      "address": 28717328,
+      "control_type": "NEGATIVE",
+      "color": "Navy",
+      "extended_type": "Negative 410"
+    },
+    {
+      "address": 28738335,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1203"
+    },
+    {
+      "address": 28772416,
+      "control_type": "NEGATIVE",
+      "color": "Lavender",
+      "extended_type": "Negative 499"
+    },
+    {
+      "address": 28800399,
+      "control_type": "NEGATIVE",
+      "color": "Magenta",
+      "extended_type": "Negative 356"
+    },
+    {
+      "address": 28808427,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1168"
+    },
+    {
+      "address": 29617416,
+      "control_type": "NEGATIVE",
+      "color": "Lime",
+      "extended_type": "Negative 465"
+    },
+    {
+      "address": 29655354,
+      "control_type": "NEGATIVE",
+      "color": "Lime",
+      "extended_type": "Negative 375"
+    },
+    {
+      "address": 29746457,
+      "control_type": "NEGATIVE",
+      "color": "Maroon",
+      "extended_type": "Negative 275"
+    },
+    {
+      "address": 29784508,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1083"
+    },
+    {
+      "address": 29790482,
+      "control_type": "NEGATIVE",
+      "color": "Magenta",
+      "extended_type": "Negative 416"
+    },
+    {
+      "address": 30675376,
+      "control_type": "NEGATIVE",
+      "color": "Tan",
+      "extended_type": "Negative 459"
+    },
+    {
+      "address": 30748463,
+      "control_type": "NEGATIVE",
+      "color": "Purple",
+      "extended_type": "Negative 85"
+    },
+    {
+      "address": 30754380,
+      "control_type": "NEGATIVE",
+      "color": "BlueViolet",
+      "extended_type": "Negative 352"
+    },
+    {
+      "address": 30762347,
+      "control_type": "NEGATIVE",
+      "color": "Cyan",
+      "extended_type": "Negative 528"
+    },
+    {
+      "address": 30808510,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1169"
+    },
+    {
+      "address": 30809470,
+      "control_type": "NEGATIVE",
+      "color": "Lime",
+      "extended_type": "Negative 165"
+    },
+    {
+      "address": 31635492,
+      "control_type": "NEGATIVE",
+      "color": "Olive",
+      "extended_type": "Negative 493"
+    },
+    {
+      "address": 31659478,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1244"
+    },
+    {
+      "address": 31665352,
+      "control_type": "NEGATIVE",
+      "color": "Maroon",
+      "extended_type": "Negative 335"
+    },
+    {
+      "address": 31709433,
+      "control_type": "NEGATIVE",
+      "color": "Purple",
+      "extended_type": "Negative 385"
+    },
+    {
+      "address": 31741496,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1219"
+    },
+    {
+      "address": 31766306,
+      "control_type": "NEGATIVE",
+      "color": "Coral",
+      "extended_type": "Negative 67"
+    },
+    {
+      "address": 32668325,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1189"
+    },
+    {
+      "address": 32769401,
+      "control_type": "NEGATIVE",
+      "color": "Crimson",
+      "extended_type": "Negative 119"
+    },
+    {
+      "address": 32772339,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1136"
+    },
+    {
+      "address": 33619380,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1245"
+    },
+    {
+      "address": 33621423,
+      "control_type": "NEGATIVE",
+      "color": "Blue",
+      "extended_type": "Negative 381"
+    },
+    {
+      "address": 33653420,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1332"
+    },
+    {
+      "address": 33674422,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1270"
+    },
+    {
+      "address": 33677481,
+      "control_type": "NEGATIVE",
+      "color": "-99",
+      "extended_type": "Negative 601"
+    },
+    {
+      "address": 33714465,
+      "control_type": "NEGATIVE",
+      "color": "Sienna",
+      "extended_type": "Negative 368"
+    },
+    {
+      "address": 33730459,
+      "control_type": "NEGATIVE",
+      "color": "Plum",
+      "extended_type": "Negative 6"
+    },
+    {
+      "address": 33765459,
+      "control_type": "NEGATIVE",
+      "color": "Lime",
+      "extended_type": "Negative 555"
+    },
+    {
+      "address": 34602505,
+      "control_type": "NEGATIVE",
+      "color": "Blue",
+      "extended_type": "Negative 351"
+    },
+    {
+      "address": 34624334,
+      "control_type": "NEGATIVE",
+      "color": "Coral",
+      "extended_type": "Negative 277"
+    },
+    {
+      "address": 34646469,
+      "control_type": "NEGATIVE",
+      "color": "Teal",
+      "extended_type": "Negative 376"
+    },
+    {
+      "address": 34661497,
+      "control_type": "NEGATIVE",
+      "color": "Yellow",
+      "extended_type": "Negative 344"
+    },
+    {
+      "address": 34681355,
+      "control_type": "NEGATIVE",
+      "color": "Crimson",
+      "extended_type": "Negative 29"
+    },
+    {
+      "address": 34772371,
+      "control_type": "NEGATIVE",
+      "color": "Silver",
+      "extended_type": "Negative 3"
+    },
+    {
+      "address": 34779461,
+      "control_type": "NEGATIVE",
+      "color": "Aqua",
+      "extended_type": "Negative 527"
+    },
+    {
+      "address": 35678453,
+      "control_type": "NEGATIVE",
+      "color": "Orange",
+      "extended_type": "Negative 10"
+    },
+    {
+      "address": 35714458,
+      "control_type": "NEGATIVE",
+      "color": "Coral",
+      "extended_type": "Negative 517"
+    },
+    {
+      "address": 36628412,
+      "control_type": "NEGATIVE",
+      "color": "Coral",
+      "extended_type": "Negative 37"
+    },
+    {
+      "address": 36642338,
+      "control_type": "NEGATIVE",
+      "color": "Magenta",
+      "extended_type": "Negative 446"
+    },
+    {
+      "address": 36647382,
+      "control_type": "NEGATIVE",
+      "color": "Lavender",
+      "extended_type": "Negative 49"
+    },
+    {
+      "address": 36665378,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1199"
+    },
+    {
+      "address": 36675490,
+      "control_type": "NEGATIVE",
+      "color": "Gold",
+      "extended_type": "Negative 41"
+    },
+    {
+      "address": 36688342,
+      "control_type": "NEGATIVE",
+      "color": "Brown",
+      "extended_type": "Negative 364"
+    },
+    {
+      "address": 36723508,
+      "control_type": "NEGATIVE",
+      "color": "Orchid",
+      "extended_type": "Negative 178"
+    },
+    {
+      "address": 36724435,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1293"
+    },
+    {
+      "address": 36729435,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1720"
+    },
+    {
+      "address": 36759384,
+      "control_type": "NEGATIVE",
+      "color": "Purple",
+      "extended_type": "Negative 325"
+    },
+    {
+      "address": 36773429,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1173"
+    },
+    {
+      "address": 36781404,
+      "control_type": "NEGATIVE",
+      "color": "Gray",
+      "extended_type": "Negative 392"
+    },
+    {
+      "address": 36803355,
+      "control_type": "NEGATIVE",
+      "color": "BlueViolet",
+      "extended_type": "Negative 562"
+    },
+    {
+      "address": 36810406,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1295"
+    },
+    {
+      "address": 37601420,
+      "control_type": "NEGATIVE",
+      "color": "Teal",
+      "extended_type": "Negative 316"
+    },
+    {
+      "address": 37619381,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1229"
+    },
+    {
+      "address": 37639436,
+      "control_type": "NEGATIVE",
+      "color": "Olive",
+      "extended_type": "Negative 13"
+    },
+    {
+      "address": 37706335,
+      "control_type": "NEGATIVE",
+      "color": "Khaki",
+      "extended_type": "Negative 312"
+    },
+    {
+      "address": 37710397,
+      "control_type": "NEGATIVE",
+      "color": "-99",
+      "extended_type": "Negative 605"
+    },
+    {
+      "address": 37727355,
+      "control_type": "NEGATIVE",
+      "color": "Sienna",
+      "extended_type": "Negative 338"
+    },
+    {
+      "address": 37767334,
+      "control_type": "NEGATIVE",
+      "color": "BlueViolet",
+      "extended_type": "Negative 382"
+    },
+    {
+      "address": 38646418,
+      "control_type": "NEGATIVE",
+      "color": "Red",
+      "extended_type": "Negative 121"
+    },
+    {
+      "address": 38694476,
+      "control_type": "NEGATIVE",
+      "color": "Pink",
+      "extended_type": "Negative 60"
+    },
+    {
+      "address": 38707323,
+      "control_type": "NEGATIVE",
+      "color": "Sienna",
+      "extended_type": "Negative 308"
+    },
+    {
+      "address": 38712342,
+      "control_type": "NEGATIVE",
+      "color": "Brown",
+      "extended_type": "Negative 424"
+    },
+    {
+      "address": 39698315,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1120"
+    },
+    {
+      "address": 39712371,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1228"
+    },
+    {
+      "address": 39736424,
+      "control_type": "NEGATIVE",
+      "color": "Gold",
+      "extended_type": "Negative 311"
+    },
+    {
+      "address": 39781461,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1214"
+    },
+    {
+      "address": 40619329,
+      "control_type": "NEGATIVE",
+      "color": "Lime",
+      "extended_type": "Negative 315"
+    },
+    {
+      "address": 40629493,
+      "control_type": "NEGATIVE",
+      "color": "Plum",
+      "extended_type": "Negative 396"
+    },
+    {
+      "address": 40713496,
+      "control_type": "NEGATIVE",
+      "color": "-99",
+      "extended_type": "Negative 607"
+    },
+    {
+      "address": 40718477,
+      "control_type": "NEGATIVE",
+      "color": "Aqua",
+      "extended_type": "Negative 197"
+    },
+    {
+      "address": 40719345,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1320"
+    },
+    {
+      "address": 40747444,
+      "control_type": "NEGATIVE",
+      "color": "Navy",
+      "extended_type": "Negative 500"
+    },
+    {
+      "address": 40757376,
+      "control_type": "NEGATIVE",
+      "color": "Khaki",
+      "extended_type": "Negative 132"
+    },
+    {
+      "address": 40772413,
+      "control_type": "NEGATIVE",
+      "color": "Purple",
+      "extended_type": "Negative 235"
+    },
+    {
+      "address": 40807480,
+      "control_type": "NEGATIVE",
+      "color": "Crimson",
+      "extended_type": "Negative 449"
+    },
+    {
+      "address": 41655506,
+      "control_type": "NEGATIVE",
+      "color": "Purple",
+      "extended_type": "Negative 415"
+    },
+    {
+      "address": 41745324,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 955"
+    },
+    {
+      "address": 41746382,
+      "control_type": "NEGATIVE",
+      "color": "Brown",
+      "extended_type": "Negative 124"
+    },
+    {
+      "address": 41802497,
+      "control_type": "NEGATIVE",
+      "color": "Lime",
+      "extended_type": "Negative 285"
+    },
+    {
+      "address": 42643451,
+      "control_type": "NEGATIVE",
+      "color": "Indigo",
+      "extended_type": "Negative 533"
+    },
+    {
+      "address": 42651423,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1074"
+    },
+    {
+      "address": 42679493,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 958"
+    },
+    {
+      "address": 42751432,
+      "control_type": "NEGATIVE",
+      "color": "Lavender",
+      "extended_type": "Negative 79"
+    },
+    {
+      "address": 42757388,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1073"
+    },
+    {
+      "address": 42767478,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1063"
+    },
+    {
+      "address": 42768497,
+      "control_type": "NEGATIVE",
+      "color": "Aqua",
+      "extended_type": "Negative 557"
+    },
+    {
+      "address": 42782434,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 960"
+    },
+    {
+      "address": 42792342,
+      "control_type": "NEGATIVE",
+      "color": "Indigo",
+      "extended_type": "Negative 323"
+    },
+    {
+      "address": 43605442,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1719"
+    },
+    {
+      "address": 43614493,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1177"
+    },
+    {
+      "address": 43647329,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1241"
+    },
+    {
+      "address": 43648499,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1273"
+    },
+    {
+      "address": 43653368,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1195"
+    },
+    {
+      "address": 43700387,
+      "control_type": "NEGATIVE",
+      "color": "Cyan",
+      "extended_type": "Negative 378"
+    },
+    {
+      "address": 43704397,
+      "control_type": "NEGATIVE",
+      "color": "Yellow",
+      "extended_type": "Negative 254"
+    },
+    {
+      "address": 43810396,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1121"
+    },
+    {
+      "address": 44618314,
+      "control_type": "NEGATIVE",
+      "color": "Tan",
+      "extended_type": "Negative 549"
+    },
+    {
+      "address": 44623355,
+      "control_type": "NEGATIVE",
+      "color": "Maroon",
+      "extended_type": "Negative 365"
+    },
+    {
+      "address": 44668434,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1092"
+    },
+    {
+      "address": 44684348,
+      "control_type": "NEGATIVE",
+      "color": "Gray",
+      "extended_type": "Negative 122"
+    },
+    {
+      "address": 44710434,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1253"
+    },
+    {
+      "address": 44715410,
+      "control_type": "NEGATIVE",
+      "color": "Pink",
+      "extended_type": "Negative 360"
+    },
+    {
+      "address": 44746458,
+      "control_type": "NEGATIVE",
+      "color": "Pink",
+      "extended_type": "Negative 450"
+    },
+    {
+      "address": 44760439,
+      "control_type": "NEGATIVE",
+      "color": "BlueViolet",
+      "extended_type": "Negative 592"
+    },
+    {
+      "address": 44767440,
+      "control_type": "NEGATIVE",
+      "color": "Violet",
+      "extended_type": "Negative 24"
+    },
+    {
+      "address": 44809397,
+      "control_type": "NEGATIVE",
+      "color": "Violet",
+      "extended_type": "Negative 84"
+    },
+    {
+      "address": 46635484,
+      "control_type": "NEGATIVE",
+      "color": "Teal",
+      "extended_type": "Negative 526"
+    },
+    {
+      "address": 46647425,
+      "control_type": "NEGATIVE",
+      "color": "Orange",
+      "extended_type": "Negative 310"
+    },
+    {
+      "address": 46784419,
+      "control_type": "NEGATIVE",
+      "color": "Crimson",
+      "extended_type": "Negative 269"
+    },
+    {
+      "address": 46804470,
+      "control_type": "NEGATIVE",
+      "color": "Coral",
+      "extended_type": "Negative 127"
+    },
+    {
+      "address": 46809455,
+      "control_type": "NEGATIVE",
+      "color": "Sienna",
+      "extended_type": "Negative 278"
+    },
+    {
+      "address": 47739456,
+      "control_type": "NEGATIVE",
+      "color": "Olive",
+      "extended_type": "Negative 433"
+    },
+    {
+      "address": 48623411,
+      "control_type": "NEGATIVE",
+      "color": "Fuchsia",
+      "extended_type": "Negative 117"
+    },
+    {
+      "address": 48639474,
+      "control_type": "NEGATIVE",
+      "color": "Yellow",
+      "extended_type": "Negative 464"
+    },
+    {
+      "address": 48681497,
+      "control_type": "NEGATIVE",
+      "color": "Indigo",
+      "extended_type": "Negative 263"
+    },
+    {
+      "address": 48691496,
+      "control_type": "NEGATIVE",
+      "color": "Olive",
+      "extended_type": "Negative 133"
+    },
+    {
+      "address": 48730356,
+      "control_type": "NEGATIVE",
+      "color": "Teal",
+      "extended_type": "Negative 496"
+    },
+    {
+      "address": 48734451,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1334"
+    },
+    {
+      "address": 48745401,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1257"
+    },
+    {
+      "address": 48759321,
+      "control_type": "NEGATIVE",
+      "color": "Lavender",
+      "extended_type": "Negative 259"
+    },
+    {
+      "address": 48790370,
+      "control_type": "NEGATIVE",
+      "color": "BlueViolet",
+      "extended_type": "Negative 142"
+    },
+    {
+      "address": 48796393,
+      "control_type": "NEGATIVE",
+      "color": "BlueViolet",
+      "extended_type": "Negative 52"
+    },
+    {
+      "address": 48803364,
+      "control_type": "NEGATIVE",
+      "color": "Plum",
+      "extended_type": "Negative 216"
+    },
+    {
+      "address": 49658386,
+      "control_type": "NEGATIVE",
+      "color": "Orange",
+      "extended_type": "Negative 520"
+    },
+    {
+      "address": 49669412,
+      "control_type": "NEGATIVE",
+      "color": "Red",
+      "extended_type": "Negative 451"
+    },
+    {
+      "address": 49680446,
+      "control_type": "NEGATIVE",
+      "color": "Plum",
+      "extended_type": "Negative 486"
+    },
+    {
+      "address": 49682447,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1243"
+    },
+    {
+      "address": 49700377,
+      "control_type": "NEGATIVE",
+      "color": "Coral",
+      "extended_type": "Negative 577"
+    },
+    {
+      "address": 50636432,
+      "control_type": "NEGATIVE",
+      "color": "Purple",
+      "extended_type": "Negative 565"
+    },
+    {
+      "address": 50682301,
+      "control_type": "NEGATIVE",
+      "color": "Khaki",
+      "extended_type": "Negative 282"
+    },
+    {
+      "address": 50698313,
+      "control_type": "NEGATIVE",
+      "color": "Gold",
+      "extended_type": "Negative 131"
+    },
+    {
+      "address": 50750423,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1283"
+    },
+    {
+      "address": 51609389,
+      "control_type": "NEGATIVE",
+      "color": "Coral",
+      "extended_type": "Negative 217"
+    },
+    {
+      "address": 51617379,
+      "control_type": "NEGATIVE",
+      "color": "Maroon",
+      "extended_type": "Negative 515"
+    },
+    {
+      "address": 51623426,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1272"
+    },
+    {
+      "address": 51630461,
+      "control_type": "NEGATIVE",
+      "color": "Orange",
+      "extended_type": "Negative 130"
+    },
+    {
+      "address": 51649417,
+      "control_type": "NEGATIVE",
+      "color": "Violet",
+      "extended_type": "Negative 114"
+    },
+    {
+      "address": 51654304,
+      "control_type": "NEGATIVE",
+      "color": "Lime",
+      "extended_type": "Negative 105"
+    },
+    {
+      "address": 51703475,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1116"
+    },
+    {
+      "address": 51757484,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1309"
+    },
+    {
+      "address": 51764357,
+      "control_type": "NEGATIVE",
+      "color": "Gold",
+      "extended_type": "Negative 371"
+    },
+    {
+      "address": 51807349,
+      "control_type": "NEGATIVE",
+      "color": "Magenta",
+      "extended_type": "Negative 116"
+    },
+    {
+      "address": 52665450,
+      "control_type": "NEGATIVE",
+      "color": "Cyan",
+      "extended_type": "Negative 588"
+    },
+    {
+      "address": 52677505,
+      "control_type": "NEGATIVE",
+      "color": "Gray",
+      "extended_type": "Negative 512"
+    },
+    {
+      "address": 52685510,
+      "control_type": "NEGATIVE",
+      "color": "Tan",
+      "extended_type": "Negative 309"
+    },
+    {
+      "address": 52773311,
+      "control_type": "NEGATIVE",
+      "color": "Tan",
+      "extended_type": "Negative 39"
+    },
+    {
+      "address": 53732484,
+      "control_type": "NEGATIVE",
+      "color": "Yellow",
+      "extended_type": "Negative 104"
+    },
+    {
+      "address": 53743425,
+      "control_type": "NEGATIVE",
+      "color": "Violet",
+      "extended_type": "Negative 354"
+    },
+    {
+      "address": 53798451,
+      "control_type": "NEGATIVE",
+      "color": "Yellow",
+      "extended_type": "Negative 194"
+    },
+    {
+      "address": 53800404,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1050"
+    },
+    {
+      "address": 54602452,
+      "control_type": "NEGATIVE",
+      "color": "Gray",
+      "extended_type": "Negative 212"
+    },
+    {
+      "address": 54620498,
+      "control_type": "NEGATIVE",
+      "color": "Pink",
+      "extended_type": "Negative 300"
+    },
+    {
+      "address": 54623464,
+      "control_type": "NEGATIVE",
+      "color": "Coral",
+      "extended_type": "Negative 397"
+    },
+    {
+      "address": 54647418,
+      "control_type": "NEGATIVE",
+      "color": "Coral",
+      "extended_type": "Negative 7"
+    },
+    {
+      "address": 54655320,
+      "control_type": "NEGATIVE",
+      "color": "Lime",
+      "extended_type": "Negative 255"
+    },
+    {
+      "address": 54660350,
+      "control_type": "NEGATIVE",
+      "color": "Pink",
+      "extended_type": "Negative 210"
+    },
+    {
+      "address": 54684414,
+      "control_type": "NEGATIVE",
+      "color": "Olive",
+      "extended_type": "Negative 283"
+    },
+    {
+      "address": 54739456,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1109"
+    },
+    {
+      "address": 55605345,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1061"
+    },
+    {
+      "address": 55644371,
+      "control_type": "NEGATIVE",
+      "color": "Yellow",
+      "extended_type": "Negative 314"
+    },
+    {
+      "address": 55656348,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1158"
+    },
+    {
+      "address": 55659383,
+      "control_type": "NEGATIVE",
+      "color": "Sienna",
+      "extended_type": "Negative 248"
+    },
+    {
+      "address": 55673311,
+      "control_type": "NEGATIVE",
+      "color": "Khaki",
+      "extended_type": "Negative 492"
+    },
+    {
+      "address": 55687425,
+      "control_type": "NEGATIVE",
+      "color": "Brown",
+      "extended_type": "Negative 154"
+    },
+    {
+      "address": 55716389,
+      "control_type": "NEGATIVE",
+      "color": "Brown",
+      "extended_type": "Negative 244"
+    },
+    {
+      "address": 55734437,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1152"
+    },
+    {
+      "address": 55765450,
+      "control_type": "NEGATIVE",
+      "color": "Plum",
+      "extended_type": "Negative 426"
+    },
+    {
+      "address": 55773381,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1274"
+    },
+    {
+      "address": 55773398,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1145"
+    },
+    {
+      "address": 56602420,
+      "control_type": "NEGATIVE",
+      "color": "Red",
+      "extended_type": "Negative 571"
+    },
+    {
+      "address": 56616504,
+      "control_type": "NEGATIVE",
+      "color": "Blue",
+      "extended_type": "Negative 171"
+    },
+    {
+      "address": 56677335,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1155"
+    },
+    {
+      "address": 56737301,
+      "control_type": "NEGATIVE",
+      "color": "Crimson",
+      "extended_type": "Negative 539"
+    },
+    {
+      "address": 56793432,
+      "control_type": "NEGATIVE",
+      "color": "Fuchsia",
+      "extended_type": "Negative 507"
+    },
+    {
+      "address": 56810364,
+      "control_type": "NEGATIVE",
+      "color": "Orchid",
+      "extended_type": "Negative 388"
+    },
+    {
+      "address": 57610504,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1087"
+    },
+    {
+      "address": 57649451,
+      "control_type": "NEGATIVE",
+      "color": "Orange",
+      "extended_type": "Negative 370"
+    },
+    {
+      "address": 57716426,
+      "control_type": "NEGATIVE",
+      "color": "Tan",
+      "extended_type": "Negative 279"
+    },
+    {
+      "address": 57718401,
+      "control_type": "NEGATIVE",
+      "color": "Cyan",
+      "extended_type": "Negative 78"
+    },
+    {
+      "address": 57726345,
+      "control_type": "NEGATIVE",
+      "color": "Blue",
+      "extended_type": "Negative 471"
+    },
+    {
+      "address": 58649309,
+      "control_type": "NEGATIVE",
+      "color": "Pink",
+      "extended_type": "Negative 270"
+    },
+    {
+      "address": 58698497,
+      "control_type": "NEGATIVE",
+      "color": "Lime",
+      "extended_type": "Negative 75"
+    },
+    {
+      "address": 58709354,
+      "control_type": "NEGATIVE",
+      "color": "Olive",
+      "extended_type": "Negative 163"
+    },
+    {
+      "address": 58743479,
+      "control_type": "NEGATIVE",
+      "color": "Lime",
+      "extended_type": "Negative 135"
+    },
+    {
+      "address": 59616409,
+      "control_type": "NEGATIVE",
+      "color": "Maroon",
+      "extended_type": "Negative 65"
+    },
+    {
+      "address": 59623346,
+      "control_type": "NEGATIVE",
+      "color": "Plum",
+      "extended_type": "Negative 36"
+    },
+    {
+      "address": 59664305,
+      "control_type": "NEGATIVE",
+      "color": "Teal",
+      "extended_type": "Negative 436"
+    },
+    {
+      "address": 59678332,
+      "control_type": "NEGATIVE",
+      "color": "Sienna",
+      "extended_type": "Negative 188"
+    },
+    {
+      "address": 59700309,
+      "control_type": "NEGATIVE",
+      "color": "Navy",
+      "extended_type": "Negative 350"
+    },
+    {
+      "address": 59731452,
+      "control_type": "NEGATIVE",
+      "color": "Magenta",
+      "extended_type": "Negative 536"
+    },
+    {
+      "address": 59785457,
+      "control_type": "NEGATIVE",
+      "color": "Gold",
+      "extended_type": "Negative 251"
+    },
+    {
+      "address": 60621505,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1315"
+    },
+    {
+      "address": 60632306,
+      "control_type": "NEGATIVE",
+      "color": "Fuchsia",
+      "extended_type": "Negative 537"
+    },
+    {
+      "address": 60672347,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1077"
+    },
+    {
+      "address": 60726465,
+      "control_type": "NEGATIVE",
+      "color": "Violet",
+      "extended_type": "Negative 474"
+    },
+    {
+      "address": 60772307,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1303"
+    },
+    {
+      "address": 60779460,
+      "control_type": "NEGATIVE",
+      "color": "Gold",
+      "extended_type": "Negative 431"
+    },
+    {
+      "address": 60782312,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1101"
+    },
+    {
+      "address": 60807493,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1144"
+    },
+    {
+      "address": 61675408,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1268"
+    },
+    {
+      "address": 61694431,
+      "control_type": "NEGATIVE",
+      "color": "Fuchsia",
+      "extended_type": "Negative 27"
+    },
+    {
+      "address": 61723341,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1004"
+    },
+    {
+      "address": 61773338,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1216"
+    },
+    {
+      "address": 62652368,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1103"
+    },
+    {
+      "address": 62653340,
+      "control_type": "NEGATIVE",
+      "color": "Red",
+      "extended_type": "Negative 541"
+    },
+    {
+      "address": 62687391,
+      "control_type": "NEGATIVE",
+      "color": "Maroon",
+      "extended_type": "Negative 35"
+    },
+    {
+      "address": 62691388,
+      "control_type": "NEGATIVE",
+      "color": "Pink",
+      "extended_type": "Negative 420"
+    },
+    {
+      "address": 62707370,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1260"
+    },
+    {
+      "address": 62711365,
+      "control_type": "NEGATIVE",
+      "color": "Tan",
+      "extended_type": "Negative 249"
+    },
+    {
+      "address": 62715445,
+      "control_type": "NEGATIVE",
+      "color": "Maroon",
+      "extended_type": "Negative 125"
+    },
+    {
+      "address": 62801491,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1086"
+    },
+    {
+      "address": 62801496,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1186"
+    },
+    {
+      "address": 63602509,
+      "control_type": "NEGATIVE",
+      "color": "Teal",
+      "extended_type": "Negative 136"
+    },
+    {
+      "address": 63609386,
+      "control_type": "NEGATIVE",
+      "color": "Teal",
+      "extended_type": "Negative 226"
+    },
+    {
+      "address": 63701462,
+      "control_type": "NEGATIVE",
+      "color": "Blue",
+      "extended_type": "Negative 201"
+    },
+    {
+      "address": 63718317,
+      "control_type": "NEGATIVE",
+      "color": "Khaki",
+      "extended_type": "Negative 102"
+    },
+    {
+      "address": 63722503,
+      "control_type": "NEGATIVE",
+      "color": "Maroon",
+      "extended_type": "Negative 185"
+    },
+    {
+      "address": 63793358,
+      "control_type": "NEGATIVE",
+      "color": "Orchid",
+      "extended_type": "Negative 88"
+    },
+    {
+      "address": 63798462,
+      "control_type": "NEGATIVE",
+      "color": "Crimson",
+      "extended_type": "Negative 329"
+    },
+    {
+      "address": 64601411,
+      "control_type": "NEGATIVE",
+      "color": "Gray",
+      "extended_type": "Negative 482"
+    },
+    {
+      "address": 64607409,
+      "control_type": "NEGATIVE",
+      "color": "Khaki",
+      "extended_type": "Negative 12"
+    },
+    {
+      "address": 64670483,
+      "control_type": "NEGATIVE",
+      "color": "Tan",
+      "extended_type": "Negative 219"
+    },
+    {
+      "address": 64677468,
+      "control_type": "NEGATIVE",
+      "color": "Purple",
+      "extended_type": "Negative 205"
+    },
+    {
+      "address": 64683305,
+      "control_type": "NEGATIVE",
+      "color": "Yellow",
+      "extended_type": "Negative 494"
+    },
+    {
+      "address": 64694405,
+      "control_type": "NEGATIVE",
+      "color": "Violet",
+      "extended_type": "Negative 384"
+    },
+    {
+      "address": 64702437,
+      "control_type": "NEGATIVE",
+      "color": "Red",
+      "extended_type": "Negative 91"
+    },
+    {
+      "address": 64711325,
+      "control_type": "NEGATIVE",
+      "color": "Olive",
+      "extended_type": "Negative 373"
+    },
+    {
+      "address": 64727389,
+      "control_type": "NEGATIVE",
+      "color": "Orchid",
+      "extended_type": "Negative 268"
+    },
+    {
+      "address": 64751469,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1208"
+    },
+    {
+      "address": 64757499,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1308"
+    },
+    {
+      "address": 64759370,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1089"
+    },
+    {
+      "address": 65645458,
+      "control_type": "NEGATIVE",
+      "color": "Sienna",
+      "extended_type": "Negative 428"
+    },
+    {
+      "address": 65679420,
+      "control_type": "NEGATIVE",
+      "color": "Lavender",
+      "extended_type": "Negative 319"
+    },
+    {
+      "address": 65692342,
+      "control_type": "NEGATIVE",
+      "color": "Silver",
+      "extended_type": "Negative 243"
+    },
+    {
+      "address": 65692343,
+      "control_type": "NEGATIVE",
+      "color": "Sienna",
+      "extended_type": "Negative 98"
+    },
+    {
+      "address": 65745306,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1318"
+    },
+    {
+      "address": 65789315,
+      "control_type": "NEGATIVE",
+      "color": "Blue",
+      "extended_type": "Negative 441"
+    },
+    {
+      "address": 66624407,
+      "control_type": "NEGATIVE",
+      "color": "Purple",
+      "extended_type": "Negative 145"
+    },
+    {
+      "address": 66645413,
+      "control_type": "NEGATIVE",
+      "color": "Silver",
+      "extended_type": "Negative 303"
+    },
+    {
+      "address": 66647505,
+      "control_type": "NEGATIVE",
+      "color": "Teal",
+      "extended_type": "Negative 166"
+    },
+    {
+      "address": 66703354,
+      "control_type": "NEGATIVE",
+      "color": "Magenta",
+      "extended_type": "Negative 506"
+    },
+    {
+      "address": 66728450,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1110"
+    },
+    {
+      "address": 66738419,
+      "control_type": "NEGATIVE",
+      "color": "Aqua",
+      "extended_type": "Negative 167"
+    },
+    {
+      "address": 66764427,
+      "control_type": "NEGATIVE",
+      "color": "-99",
+      "extended_type": "Negative 610"
+    },
+    {
+      "address": 66765375,
+      "control_type": "NEGATIVE",
+      "color": "Indigo",
+      "extended_type": "Negative 83"
+    },
+    {
+      "address": 66793462,
+      "control_type": "NEGATIVE",
+      "color": "Orchid",
+      "extended_type": "Negative 538"
+    },
+    {
+      "address": 66808385,
+      "control_type": "NEGATIVE",
+      "color": "Magenta",
+      "extended_type": "Negative 296"
+    },
+    {
+      "address": 66808396,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1327"
+    },
+    {
+      "address": 67657429,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1097"
+    },
+    {
+      "address": 67698370,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1157"
+    },
+    {
+      "address": 68601372,
+      "control_type": "NEGATIVE",
+      "color": "Indigo",
+      "extended_type": "Negative 563"
+    },
+    {
+      "address": 68618486,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1298"
+    },
+    {
+      "address": 68799422,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1721"
+    },
+    {
+      "address": 69652373,
+      "control_type": "NEGATIVE",
+      "color": "Sienna",
+      "extended_type": "Negative 518"
+    },
+    {
+      "address": 69659385,
+      "control_type": "NEGATIVE",
+      "color": "Purple",
+      "extended_type": "Negative 535"
+    },
+    {
+      "address": 69690428,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1075"
+    },
+    {
+      "address": 69706451,
+      "control_type": "NEGATIVE",
+      "color": "Aqua",
+      "extended_type": "Negative 437"
+    },
+    {
+      "address": 69752425,
+      "control_type": "NEGATIVE",
+      "color": "Pink",
+      "extended_type": "Negative 480"
+    },
+    {
+      "address": 69775303,
+      "control_type": "NEGATIVE",
+      "color": "Fuchsia",
+      "extended_type": "Negative 327"
+    },
+    {
+      "address": 70616500,
+      "control_type": "NEGATIVE",
+      "color": "Cyan",
+      "extended_type": "Negative 258"
+    },
+    {
+      "address": 70655300,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1316"
+    },
+    {
+      "address": 70715362,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1333"
+    },
+    {
+      "address": 70766461,
+      "control_type": "NEGATIVE",
+      "color": "Gold",
+      "extended_type": "Negative 521"
+    },
+    {
+      "address": 70806390,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1206"
+    },
+    {
+      "address": 71606449,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1322"
+    },
+    {
+      "address": 71637302,
+      "control_type": "NEGATIVE",
+      "color": "Red",
+      "extended_type": "Negative 31"
+    },
+    {
+      "address": 71674337,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1288"
+    },
+    {
+      "address": 71677459,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1251"
+    },
+    {
+      "address": 71684459,
+      "control_type": "NEGATIVE",
+      "color": "Sienna",
+      "extended_type": "Negative 8"
+    },
+    {
+      "address": 71685343,
+      "control_type": "NEGATIVE",
+      "color": "Khaki",
+      "extended_type": "Negative 342"
+    },
+    {
+      "address": 71686451,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1205"
+    },
+    {
+      "address": 71702433,
+      "control_type": "NEGATIVE",
+      "color": "Indigo",
+      "extended_type": "Negative 143"
+    },
+    {
+      "address": 71705328,
+      "control_type": "NEGATIVE",
+      "color": "Aqua",
+      "extended_type": "Negative 377"
+    },
+    {
+      "address": 71722434,
+      "control_type": "NEGATIVE",
+      "color": "Magenta",
+      "extended_type": "Negative 206"
+    },
+    {
+      "address": 71769469,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1281"
+    },
+    {
+      "address": 71773433,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1317"
+    },
+    {
+      "address": 71775347,
+      "control_type": "NEGATIVE",
+      "color": "Sienna",
+      "extended_type": "Negative 548"
+    },
+    {
+      "address": 71786470,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1299"
+    },
+    {
+      "address": 71796481,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1143"
+    },
+    {
+      "address": 71798374,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1026"
+    },
+    {
+      "address": 72602362,
+      "control_type": "NEGATIVE",
+      "color": "Orchid",
+      "extended_type": "Negative 448"
+    },
+    {
+      "address": 72703449,
+      "control_type": "NEGATIVE",
+      "color": "Navy",
+      "extended_type": "Negative 230"
+    },
+    {
+      "address": 72709472,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1207"
+    },
+    {
+      "address": 72751495,
+      "control_type": "NEGATIVE",
+      "color": "Maroon",
+      "extended_type": "Negative 95"
+    },
+    {
+      "address": 72756510,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1124"
+    },
+    {
+      "address": 72808472,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1242"
+    },
+    {
+      "address": 73621326,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1209"
+    },
+    {
+      "address": 73645452,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1336"
+    },
+    {
+      "address": 73681335,
+      "control_type": "NEGATIVE",
+      "color": "Maroon",
+      "extended_type": "Negative 245"
+    },
+    {
+      "address": 73690339,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1171"
+    },
+    {
+      "address": 73741497,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1280"
+    },
+    {
+      "address": 73789449,
+      "control_type": "NEGATIVE",
+      "color": "Khaki",
+      "extended_type": "Negative 552"
+    },
+    {
+      "address": 73794328,
+      "control_type": "NEGATIVE",
+      "color": "Blue",
+      "extended_type": "Negative 21"
+    },
+    {
+      "address": 74669430,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1147"
+    },
+    {
+      "address": 74684431,
+      "control_type": "NEGATIVE",
+      "color": "Navy",
+      "extended_type": "Negative 320"
+    },
+    {
+      "address": 74725387,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1085"
+    },
+    {
+      "address": 74737439,
+      "control_type": "NEGATIVE",
+      "color": "Maroon",
+      "extended_type": "Negative 5"
+    },
+    {
+      "address": 74748483,
+      "control_type": "NEGATIVE",
+      "color": "Gray",
+      "extended_type": "Negative 242"
+    },
+    {
+      "address": 74787491,
+      "control_type": "NEGATIVE",
+      "color": "Khaki",
+      "extended_type": "Negative 402"
+    },
+    {
+      "address": 74789410,
+      "control_type": "NEGATIVE",
+      "color": "RED",
+      "extended_type": "Negative 1133"
+    },
+    {
+      "address": 41636384,
+      "control_type": "RESTORATION",
+      "color": "Green",
+      "extended_type": "Restore"
+    },
+    {
+      "address": 10714330,
+      "control_type": "NORM_T",
+      "color": "Purple",
+      "extended_type": "Norm_T46"
+    },
+    {
+      "address": 10804473,
+      "control_type": "NORM_G",
+      "color": "Blue",
+      "extended_type": "Norm_G22"
+    },
+    {
+      "address": 11641439,
+      "control_type": "NORM_T",
+      "color": "Purple",
+      "extended_type": "Norm_T2"
+    },
+    {
+      "address": 11651448,
+      "control_type": "NORM_C",
+      "color": "Green",
+      "extended_type": "Norm_C34"
+    },
+    {
+      "address": 11718309,
+      "control_type": "NORM_A",
+      "color": "Red",
+      "extended_type": "Norm_A25"
+    },
+    {
+      "address": 11739368,
+      "control_type": "NORM_C",
+      "color": "Green",
+      "extended_type": "Norm_C54"
+    },
+    {
+      "address": 11742370,
+      "control_type": "NORM_T",
+      "color": "Purple",
+      "extended_type": "Norm_T8"
+    },
+    {
+      "address": 11749491,
+      "control_type": "NORM_T",
+      "color": "Purple",
+      "extended_type": "Norm_T54"
+    },
+    {
+      "address": 11758414,
+      "control_type": "NORM_T",
+      "color": "Purple",
+      "extended_type": "Norm_T11"
+    },
+    {
+      "address": 12606314,
+      "control_type": "NORM_C",
+      "color": "Green",
+      "extended_type": "Norm_C35"
+    },
+    {
+      "address": 12713402,
+      "control_type": "NORM_T",
+      "color": "Purple",
+      "extended_type": "Norm_T31"
+    },
+    {
+      "address": 13742412,
+      "control_type": "NORM_T",
+      "color": "Purple",
+      "extended_type": "Norm_T61"
+    },
+    {
+      "address": 14656336,
+      "control_type": "NORM_T",
+      "color": "Purple",
+      "extended_type": "Norm_T58"
+    },
+    {
+      "address": 14669466,
+      "control_type": "NORM_C",
+      "color": "Green",
+      "extended_type": "Norm_C46"
+    },
+    {
+      "address": 15639322,
+      "control_type": "NORM_A",
+      "color": "Red",
+      "extended_type": "Norm_A5"
+    },
+    {
+      "address": 15642403,
+      "control_type": "NORM_G",
+      "color": "Blue",
+      "extended_type": "Norm_G24"
+    },
+    {
+      "address": 15681421,
+      "control_type": "NORM_T",
+      "color": "Purple",
+      "extended_type": "Norm_T40"
+    },
+    {
+      "address": 15681446,
+      "control_type": "NORM_T",
+      "color": "Purple",
+      "extended_type": "Norm_T16"
+    },
+    {
+      "address": 15733328,
+      "control_type": "NORM_G",
+      "color": "Blue",
+      "extended_type": "Norm_G16"
+    },
+    {
+      "address": 15747446,
+      "control_type": "NORM_A",
+      "color": "Red",
+      "extended_type": "Norm_A22"
+    },
+    {
+      "address": 15751492,
+      "control_type": "NORM_C",
+      "color": "Green",
+      "extended_type": "Norm_C31"
+    },
+    {
+      "address": 15754447,
+      "control_type": "NORM_T",
+      "color": "Purple",
+      "extended_type": "Norm_T42"
+    },
+    {
+      "address": 16690480,
+      "control_type": "NORM_G",
+      "color": "Blue",
+      "extended_type": "Norm_G9"
+    },
+    {
+      "address": 16723352,
+      "control_type": "NORM_A",
+      "color": "Red",
+      "extended_type": "Norm_A15"
+    },
+    {
+      "address": 16739368,
+      "control_type": "NORM_C",
+      "color": "Green",
+      "extended_type": "Norm_C10"
+    },
+    {
+      "address": 17630478,
+      "control_type": "NORM_A",
+      "color": "Red",
+      "extended_type": "Norm_A4"
+    },
+    {
+      "address": 17719492,
+      "control_type": "NORM_C",
+      "color": "Green",
+      "extended_type": "Norm_C24"
+    },
+    {
+      "address": 17801437,
+      "control_type": "NORM_C",
+      "color": "Green",
+      "extended_type": "Norm_C27"
+    },
+    {
+      "address": 18654457,
+      "control_type": "NORM_A",
+      "color": "Red",
+      "extended_type": "Norm_A7"
+    },
+    {
+      "address": 18658347,
+      "control_type": "NORM_G",
+      "color": "Blue",
+      "extended_type": "Norm_G26"
+    },
+    {
+      "address": 18733503,
+      "control_type": "NORM_G",
+      "color": "Blue",
+      "extended_type": "Norm_G1"
+    },
+    {
+      "address": 19695407,
+      "control_type": "NORM_T",
+      "color": "Purple",
+      "extended_type": "Norm_T27"
+    },
+    {
+      "address": 20651487,
+      "control_type": "NORM_T",
+      "color": "Purple",
+      "extended_type": "Norm_T47"
+    },
+    {
+      "address": 21666326,
+      "control_type": "NORM_C",
+      "color": "Green",
+      "extended_type": "Norm_C30"
+    },
+    {
+      "address": 22667482,
+      "control_type": "NORM_C",
+      "color": "Green",
+      "extended_type": "Norm_C38"
+    },
+    {
+      "address": 22786434,
+      "control_type": "NORM_C",
+      "color": "Green",
+      "extended_type": "Norm_C41"
+    },
+    {
+      "address": 23684492,
+      "control_type": "NORM_C",
+      "color": "Green",
+      "extended_type": "Norm_C52"
+    },
+    {
+      "address": 23770483,
+      "control_type": "NORM_T",
+      "color": "Purple",
+      "extended_type": "Norm_T41"
+    },
+    {
+      "address": 24711322,
+      "control_type": "NORM_C",
+      "color": "Green",
+      "extended_type": "Norm_C47"
+    },
+    {
+      "address": 24744355,
+      "control_type": "NORM_G",
+      "color": "Blue",
+      "extended_type": "Norm_G20"
+    },
+    {
+      "address": 25661400,
+      "control_type": "NORM_G",
+      "color": "Blue",
+      "extended_type": "Norm_G19"
+    },
+    {
+      "address": 25717484,
+      "control_type": "NORM_C",
+      "color": "Green",
+      "extended_type": "Norm_C9"
+    },
+    {
+      "address": 25790300,
+      "control_type": "NORM_T",
+      "color": "Purple",
+      "extended_type": "Norm_T9"
+    },
+    {
+      "address": 26704364,
+      "control_type": "NORM_T",
+      "color": "Purple",
+      "extended_type": "Norm_T15"
+    },
+    {
+      "address": 26787359,
+      "control_type": "NORM_C",
+      "color": "Green",
+      "extended_type": "Norm_C1"
+    },
+    {
+      "address": 27756327,
+      "control_type": "NORM_C",
+      "color": "Green",
+      "extended_type": "Norm_C2"
+    },
+    {
+      "address": 28673402,
+      "control_type": "NORM_C",
+      "color": "Green",
+      "extended_type": "Norm_C61"
+    },
+    {
+      "address": 28724405,
+      "control_type": "NORM_G",
+      "color": "Blue",
+      "extended_type": "Norm_G31"
+    },
+    {
+      "address": 28790326,
+      "control_type": "NORM_T",
+      "color": "Purple",
+      "extended_type": "Norm_T49"
+    },
+    {
+      "address": 29618498,
+      "control_type": "NORM_T",
+      "color": "Purple",
+      "extended_type": "Norm_T51"
+    },
+    {
+      "address": 29769366,
+      "control_type": "NORM_C",
+      "color": "Green",
+      "extended_type": "Norm_C43"
+    },
+    {
+      "address": 29774306,
+      "control_type": "NORM_T",
+      "color": "Purple",
+      "extended_type": "Norm_T18"
+    },
+    {
+      "address": 30750303,
+      "control_type": "NORM_T",
+      "color": "Purple",
+      "extended_type": "Norm_T13"
+    },
+    {
+      "address": 31707322,
+      "control_type": "NORM_T",
+      "color": "Purple",
+      "extended_type": "Norm_T4"
+    },
+    {
+      "address": 31736353,
+      "control_type": "NORM_T",
+      "color": "Purple",
+      "extended_type": "Norm_T17"
+    },
+    {
+      "address": 31747339,
+      "control_type": "NORM_T",
+      "color": "Purple",
+      "extended_type": "Norm_T57"
+    },
+    {
+      "address": 31775443,
+      "control_type": "NORM_T",
+      "color": "Purple",
+      "extended_type": "Norm_T24"
+    },
+    {
+      "address": 31786303,
+      "control_type": "NORM_A",
+      "color": "Red",
+      "extended_type": "Norm_A9"
+    },
+    {
+      "address": 31793441,
+      "control_type": "NORM_A",
+      "color": "Red",
+      "extended_type": "Norm_A21"
+    },
+    {
+      "address": 32689421,
+      "control_type": "NORM_G",
+      "color": "Blue",
+      "extended_type": "Norm_G10"
+    },
+    {
+      "address": 33613483,
+      "control_type": "NORM_A",
+      "color": "Red",
+      "extended_type": "Norm_A19"
+    },
+    {
+      "address": 33644415,
+      "control_type": "NORM_T",
+      "color": "Purple",
+      "extended_type": "Norm_T19"
+    },
+    {
+      "address": 33780372,
+      "control_type": "NORM_C",
+      "color": "Green",
+      "extended_type": "Norm_C50"
+    },
+    {
+      "address": 33806355,
+      "control_type": "NORM_T",
+      "color": "Purple",
+      "extended_type": "Norm_T23"
+    },
+    {
+      "address": 34642451,
+      "control_type": "NORM_C",
+      "color": "Green",
+      "extended_type": "Norm_C20"
+    },
+    {
+      "address": 34667361,
+      "control_type": "NORM_T",
+      "color": "Purple",
+      "extended_type": "Norm_T56"
+    },
+    {
+      "address": 34710461,
+      "control_type": "NORM_C",
+      "color": "Green",
+      "extended_type": "Norm_C11"
+    },
+    {
+      "address": 34720366,
+      "control_type": "NORM_C",
+      "color": "Green",
+      "extended_type": "Norm_C53"
+    },
+    {
+      "address": 35689446,
+      "control_type": "NORM_G",
+      "color": "Blue",
+      "extended_type": "Norm_G4"
+    },
+    {
+      "address": 35717396,
+      "control_type": "NORM_C",
+      "color": "Green",
+      "extended_type": "Norm_C13"
+    },
+    {
+      "address": 35810456,
+      "control_type": "NORM_C",
+      "color": "Green",
+      "extended_type": "Norm_C23"
+    },
+    {
+      "address": 36621472,
+      "control_type": "NORM_T",
+      "color": "Purple",
+      "extended_type": "Norm_T12"
+    },
+    {
+      "address": 36657375,
+      "control_type": "NORM_A",
+      "color": "Red",
+      "extended_type": "Norm_A31"
+    },
+    {
+      "address": 36711421,
+      "control_type": "NORM_T",
+      "color": "Purple",
+      "extended_type": "Norm_T50"
+    },
+    {
+      "address": 36806404,
+      "control_type": "NORM_G",
+      "color": "Blue",
+      "extended_type": "Norm_G8"
+    },
+    {
+      "address": 37766401,
+      "control_type": "NORM_T",
+      "color": "Purple",
+      "extended_type": "Norm_T7"
+    },
+    {
+      "address": 38663386,
+      "control_type": "NORM_C",
+      "color": "Green",
+      "extended_type": "Norm_C15"
+    },
+    {
+      "address": 38708375,
+      "control_type": "NORM_C",
+      "color": "Green",
+      "extended_type": "Norm_C18"
+    },
+    {
+      "address": 38781340,
+      "control_type": "NORM_C",
+      "color": "Green",
+      "extended_type": "Norm_C48"
+    },
+    {
+      "address": 39615318,
+      "control_type": "NORM_C",
+      "color": "Green",
+      "extended_type": "Norm_C6"
+    },
+    {
+      "address": 39662476,
+      "control_type": "NORM_G",
+      "color": "Blue",
+      "extended_type": "Norm_G11"
+    },
+    {
+      "address": 40666333,
+      "control_type": "NORM_T",
+      "color": "Purple",
+      "extended_type": "Norm_T10"
+    },
+    {
+      "address": 40720405,
+      "control_type": "NORM_C",
+      "color": "Green",
+      "extended_type": "Norm_C4"
+    },
+    {
+      "address": 41745372,
+      "control_type": "NORM_C",
+      "color": "Green",
+      "extended_type": "Norm_C58"
+    },
+    {
+      "address": 42624324,
+      "control_type": "NORM_A",
+      "color": "Red",
+      "extended_type": "Norm_A11"
+    },
+    {
+      "address": 42722426,
+      "control_type": "NORM_T",
+      "color": "Purple",
+      "extended_type": "Norm_T14"
+    },
+    {
+      "address": 43647400,
+      "control_type": "NORM_C",
+      "color": "Green",
+      "extended_type": "Norm_C29"
+    },
+    {
+      "address": 43652393,
+      "control_type": "NORM_A",
+      "color": "Red",
+      "extended_type": "Norm_A1"
+    },
+    {
+      "address": 43724438,
+      "control_type": "NORM_T",
+      "color": "Purple",
+      "extended_type": "Norm_T5"
+    },
+    {
+      "address": 43751315,
+      "control_type": "NORM_C",
+      "color": "Green",
+      "extended_type": "Norm_C8"
+    },
+    {
+      "address": 44612371,
+      "control_type": "NORM_T",
+      "color": "Purple",
+      "extended_type": "Norm_T43"
+    },
+    {
+      "address": 44631336,
+      "control_type": "NORM_T",
+      "color": "Purple",
+      "extended_type": "Norm_T34"
+    },
+    {
+      "address": 44650346,
+      "control_type": "NORM_C",
+      "color": "Green",
+      "extended_type": "Norm_C16"
+    },
+    {
+      "address": 45648306,
+      "control_type": "NORM_T",
+      "color": "Purple",
+      "extended_type": "Norm_T30"
+    },
+    {
+      "address": 46610354,
+      "control_type": "NORM_T",
+      "color": "Purple",
+      "extended_type": "Norm_T25"
+    },
+    {
+      "address": 47715450,
+      "control_type": "NORM_T",
+      "color": "Purple",
+      "extended_type": "Norm_T60"
+    },
+    {
+      "address": 47796462,
+      "control_type": "NORM_C",
+      "color": "Green",
+      "extended_type": "Norm_C42"
+    },
+    {
+      "address": 48622429,
+      "control_type": "NORM_A",
+      "color": "Red",
+      "extended_type": "Norm_A17"
+    },
+    {
+      "address": 48709470,
+      "control_type": "NORM_G",
+      "color": "Blue",
+      "extended_type": "Norm_G12"
+    },
+    {
+      "address": 48757493,
+      "control_type": "NORM_G",
+      "color": "Blue",
+      "extended_type": "Norm_G29"
+    },
+    {
+      "address": 49636425,
+      "control_type": "NORM_A",
+      "color": "Red",
+      "extended_type": "Norm_A8"
+    },
+    {
+      "address": 49675379,
+      "control_type": "NORM_C",
+      "color": "Green",
+      "extended_type": "Norm_C37"
+    },
+    {
+      "address": 49714326,
+      "control_type": "NORM_C",
+      "color": "Green",
+      "extended_type": "Norm_C32"
+    },
+    {
+      "address": 49729303,
+      "control_type": "NORM_A",
+      "color": "Red",
+      "extended_type": "Norm_A27"
+    },
+    {
+      "address": 51606350,
+      "control_type": "NORM_C",
+      "color": "Green",
+      "extended_type": "Norm_C5"
+    },
+    {
+      "address": 51668449,
+      "control_type": "NORM_G",
+      "color": "Blue",
+      "extended_type": "Norm_G17"
+    },
+    {
+      "address": 51761481,
+      "control_type": "NORM_C",
+      "color": "Green",
+      "extended_type": "Norm_C28"
+    },
+    {
+      "address": 52668393,
+      "control_type": "NORM_T",
+      "color": "Purple",
+      "extended_type": "Norm_T48"
+    },
+    {
+      "address": 52747473,
+      "control_type": "NORM_T",
+      "color": "Purple",
+      "extended_type": "Norm_T36"
+    },
+    {
+      "address": 52761413,
+      "control_type": "NORM_C",
+      "color": "Green",
+      "extended_type": "Norm_C49"
+    },
+    {
+      "address": 52807455,
+      "control_type": "NORM_G",
+      "color": "Blue",
+      "extended_type": "Norm_G21"
+    },
+    {
+      "address": 54708463,
+      "control_type": "NORM_G",
+      "color": "Blue",
+      "extended_type": "Norm_G15"
+    },
+    {
+      "address": 54713306,
+      "control_type": "NORM_T",
+      "color": "Purple",
+      "extended_type": "Norm_T6"
+    },
+    {
+      "address": 55662399,
+      "control_type": "NORM_T",
+      "color": "Purple",
+      "extended_type": "Norm_T26"
+    },
+    {
+      "address": 55684415,
+      "control_type": "NORM_T",
+      "color": "Purple",
+      "extended_type": "Norm_T55"
+    },
+    {
+      "address": 55732329,
+      "control_type": "NORM_C",
+      "color": "Green",
+      "extended_type": "Norm_C14"
+    },
+    {
+      "address": 55747501,
+      "control_type": "NORM_C",
+      "color": "Green",
+      "extended_type": "Norm_C25"
+    },
+    {
+      "address": 55772319,
+      "control_type": "NORM_T",
+      "color": "Purple",
+      "extended_type": "Norm_T22"
+    },
+    {
+      "address": 55799383,
+      "control_type": "NORM_T",
+      "color": "Purple",
+      "extended_type": "Norm_T38"
+    },
+    {
+      "address": 56656442,
+      "control_type": "NORM_C",
+      "color": "Green",
+      "extended_type": "Norm_C40"
+    },
+    {
+      "address": 56778357,
+      "control_type": "NORM_C",
+      "color": "Green",
+      "extended_type": "Norm_C3"
+    },
+    {
+      "address": 56806464,
+      "control_type": "NORM_C",
+      "color": "Green",
+      "extended_type": "Norm_C57"
+    },
+    {
+      "address": 57640346,
+      "control_type": "NORM_C",
+      "color": "Green",
+      "extended_type": "Norm_C60"
+    },
+    {
+      "address": 57649399,
+      "control_type": "NORM_C",
+      "color": "Green",
+      "extended_type": "Norm_C26"
+    },
+    {
+      "address": 57713321,
+      "control_type": "NORM_T",
+      "color": "Purple",
+      "extended_type": "Norm_T32"
+    },
+    {
+      "address": 57799313,
+      "control_type": "NORM_C",
+      "color": "Green",
+      "extended_type": "Norm_C12"
+    },
+    {
+      "address": 58676498,
+      "control_type": "NORM_G",
+      "color": "Blue",
+      "extended_type": "Norm_G3"
+    },
+    {
+      "address": 58768373,
+      "control_type": "NORM_T",
+      "color": "Purple",
+      "extended_type": "Norm_T53"
+    },
+    {
+      "address": 59624459,
+      "control_type": "NORM_G",
+      "color": "Blue",
+      "extended_type": "Norm_G23"
+    },
+    {
+      "address": 59756399,
+      "control_type": "NORM_C",
+      "color": "Green",
+      "extended_type": "Norm_C22"
+    },
+    {
+      "address": 59792509,
+      "control_type": "NORM_T",
+      "color": "Purple",
+      "extended_type": "Norm_T29"
+    },
+    {
+      "address": 60810444,
+      "control_type": "NORM_T",
+      "color": "Purple",
+      "extended_type": "Norm_T1"
+    },
+    {
+      "address": 61620502,
+      "control_type": "NORM_A",
+      "color": "Red",
+      "extended_type": "Norm_A14"
+    },
+    {
+      "address": 61626504,
+      "control_type": "NORM_A",
+      "color": "Red",
+      "extended_type": "Norm_A26"
+    },
+    {
+      "address": 61760309,
+      "control_type": "NORM_G",
+      "color": "Blue",
+      "extended_type": "Norm_G5"
+    },
+    {
+      "address": 62708477,
+      "control_type": "NORM_C",
+      "color": "Green",
+      "extended_type": "Norm_C55"
+    },
+    {
+      "address": 62710448,
+      "control_type": "NORM_A",
+      "color": "Red",
+      "extended_type": "Norm_A24"
+    },
+    {
+      "address": 62796402,
+      "control_type": "NORM_A",
+      "color": "Red",
+      "extended_type": "Norm_A12"
+    },
+    {
+      "address": 63602392,
+      "control_type": "NORM_A",
+      "color": "Red",
+      "extended_type": "Norm_A20"
+    },
+    {
+      "address": 63615474,
+      "control_type": "NORM_C",
+      "color": "Green",
+      "extended_type": "Norm_C19"
+    },
+    {
+      "address": 63623369,
+      "control_type": "NORM_T",
+      "color": "Purple",
+      "extended_type": "Norm_T28"
+    },
+    {
+      "address": 63709386,
+      "control_type": "NORM_C",
+      "color": "Green",
+      "extended_type": "Norm_C36"
+    },
+    {
+      "address": 63724326,
+      "control_type": "NORM_G",
+      "color": "Blue",
+      "extended_type": "Norm_G14"
+    },
+    {
+      "address": 63742354,
+      "control_type": "NORM_G",
+      "color": "Blue",
+      "extended_type": "Norm_G27"
+    },
+    {
+      "address": 63775337,
+      "control_type": "NORM_G",
+      "color": "Blue",
+      "extended_type": "Norm_G2"
+    },
+    {
+      "address": 64609487,
+      "control_type": "NORM_C",
+      "color": "Green",
+      "extended_type": "Norm_C56"
+    },
+    {
+      "address": 65610474,
+      "control_type": "NORM_C",
+      "color": "Green",
+      "extended_type": "Norm_C59"
+    },
+    {
+      "address": 65622344,
+      "control_type": "NORM_T",
+      "color": "Purple",
+      "extended_type": "Norm_T59"
+    },
+    {
+      "address": 67699483,
+      "control_type": "NORM_A",
+      "color": "Red",
+      "extended_type": "Norm_A13"
+    },
+    {
+      "address": 67713480,
+      "control_type": "NORM_G",
+      "color": "Blue",
+      "extended_type": "Norm_G7"
+    },
+    {
+      "address": 67721390,
+      "control_type": "NORM_G",
+      "color": "Blue",
+      "extended_type": "Norm_G13"
+    },
+    {
+      "address": 67735372,
+      "control_type": "NORM_T",
+      "color": "Purple",
+      "extended_type": "Norm_T33"
+    },
+    {
+      "address": 67751351,
+      "control_type": "NORM_C",
+      "color": "Green",
+      "extended_type": "Norm_C7"
+    },
+    {
+      "address": 67775306,
+      "control_type": "NORM_C",
+      "color": "Green",
+      "extended_type": "Norm_C33"
+    },
+    {
+      "address": 68634356,
+      "control_type": "NORM_A",
+      "color": "Red",
+      "extended_type": "Norm_A29"
+    },
+    {
+      "address": 68641317,
+      "control_type": "NORM_A",
+      "color": "Red",
+      "extended_type": "Norm_A16"
+    },
+    {
+      "address": 68657384,
+      "control_type": "NORM_T",
+      "color": "Purple",
+      "extended_type": "Norm_T52"
+    },
+    {
+      "address": 68705481,
+      "control_type": "NORM_T",
+      "color": "Purple",
+      "extended_type": "Norm_T37"
+    },
+    {
+      "address": 68726417,
+      "control_type": "NORM_T",
+      "color": "Purple",
+      "extended_type": "Norm_T45"
+    },
+    {
+      "address": 69660330,
+      "control_type": "NORM_T",
+      "color": "Purple",
+      "extended_type": "Norm_T20"
+    },
+    {
+      "address": 69667417,
+      "control_type": "NORM_G",
+      "color": "Blue",
+      "extended_type": "Norm_G25"
+    },
+    {
+      "address": 70603486,
+      "control_type": "NORM_A",
+      "color": "Red",
+      "extended_type": "Norm_A2"
+    },
+    {
+      "address": 70622474,
+      "control_type": "NORM_A",
+      "color": "Red",
+      "extended_type": "Norm_A3"
+    },
+    {
+      "address": 70700334,
+      "control_type": "NORM_A",
+      "color": "Red",
+      "extended_type": "Norm_A10"
+    },
+    {
+      "address": 71670310,
+      "control_type": "NORM_C",
+      "color": "Green",
+      "extended_type": "Norm_C51"
+    },
+    {
+      "address": 71678368,
+      "control_type": "NORM_T",
+      "color": "Purple",
+      "extended_type": "Norm_T3"
+    },
+    {
+      "address": 72748406,
+      "control_type": "NORM_A",
+      "color": "Red",
+      "extended_type": "Norm_A23"
+    },
+    {
+      "address": 73635489,
+      "control_type": "NORM_T",
+      "color": "Purple",
+      "extended_type": "Norm_T35"
+    },
+    {
+      "address": 73784382,
+      "control_type": "NORM_C",
+      "color": "Green",
+      "extended_type": "Norm_C45"
+    },
+    {
+      "address": 73794434,
+      "control_type": "NORM_C",
+      "color": "Green",
+      "extended_type": "Norm_C17"
+    }
+  ],
+  "qc_rules": {
+    "overall_pass": "All control types within expected ranges",
+    "overall_warning": "One or more controls outside optimal but within acceptable range",
+    "overall_fail": "Critical controls (Staining, Extension, Hybridization) below minimum thresholds",
+    "naoh_quality_indicators": [
+      "Low Staining controls suggest incomplete denaturation",
+      "Low Hybridization controls suggest poor sample quality or reagent issues",
+      "High Negative controls suggest contamination or high background",
+      "Uniform failures across batch suggest reagent (NaOH) issues"
+    ]
+  },
+  "_note": "Contains both EPIC and GSA control addresses. GSA is used for NovoScreen/GSA arrays.",
+  "gsa_control_addresses": [
+    {
+      "address": 27630314,
+      "control_type": "STAINING",
+      "color": "Red",
+      "extended_type": "DNP (High)"
+    },
+    {
+      "address": 43603326,
+      "control_type": "STAINING",
+      "color": "Purple",
+      "extended_type": "DNP (Bgnd)"
+    },
+    {
+      "address": 41666334,
+      "control_type": "STAINING",
+      "color": "Green",
+      "extended_type": "Biotin (High)"
+    },
+    {
+      "address": 34648333,
+      "control_type": "STAINING",
+      "color": "Blue",
+      "extended_type": "Biotin (Bgnd)"
+    },
+    {
+      "address": 17616306,
+      "control_type": "EXTENSION",
+      "color": "Red",
+      "extended_type": "Extension (A)"
+    },
+    {
+      "address": 14607337,
+      "control_type": "EXTENSION",
+      "color": "Purple",
+      "extended_type": "Extension (T)"
+    },
+    {
+      "address": 12613307,
+      "control_type": "EXTENSION",
+      "color": "Green",
+      "extended_type": "Extension (C)"
+    },
+    {
+      "address": 11603365,
+      "control_type": "EXTENSION",
+      "color": "Blue",
+      "extended_type": "Extension (G)"
+    },
+    {
+      "address": 31623323,
+      "control_type": "TARGET REMOVAL",
+      "color": "Green",
+      "extended_type": "Target Removal"
+    },
+    {
+      "address": 19612319,
+      "control_type": "HYBRIDIZATION",
+      "color": "Green",
+      "extended_type": "Hyb (High)"
+    },
+    {
+      "address": 20636378,
+      "control_type": "HYBRIDIZATION",
+      "color": "Blue",
+      "extended_type": "Hyb (Medium)"
+    },
+    {
+      "address": 23617335,
+      "control_type": "HYBRIDIZATION",
+      "color": "Black",
+      "extended_type": "Hyb (Low)"
+    },
+    {
+      "address": 32629312,
+      "control_type": "STRINGENCY",
+      "color": "Red",
+      "extended_type": "String (PM)"
+    },
+    {
+      "address": 33668307,
+      "control_type": "STRINGENCY",
+      "color": "Purple",
+      "extended_type": "String (MM)"
+    },
+    {
+      "address": 26619332,
+      "control_type": "NON-SPECIFIC BINDING",
+      "color": "Red",
+      "extended_type": "NSB (Bgnd)"
+    },
+    {
+      "address": 27624356,
+      "control_type": "NON-SPECIFIC BINDING",
+      "color": "Purple",
+      "extended_type": "NSB (Bgnd)"
+    },
+    {
+      "address": 25617343,
+      "control_type": "NON-SPECIFIC BINDING",
+      "color": "Blue",
+      "extended_type": "NSB (Bgnd)"
+    },
+    {
+      "address": 24616350,
+      "control_type": "NON-SPECIFIC BINDING",
+      "color": "Green",
+      "extended_type": "NSB (Bgnd)"
+    },
+    {
+      "address": 34633358,
+      "control_type": "NON-POLYMORPHIC",
+      "color": "Red",
+      "extended_type": "NP(A)"
+    },
+    {
+      "address": 16648324,
+      "control_type": "NON-POLYMORPHIC",
+      "color": "Purple",
+      "extended_type": "NP(T)"
+    },
+    {
+      "address": 43641328,
+      "control_type": "NON-POLYMORPHIC",
+      "color": "Green",
+      "extended_type": "NP(C)"
+    },
+    {
+      "address": 13642359,
+      "control_type": "NON-POLYMORPHIC",
+      "color": "Blue",
+      "extended_type": "NP(G)"
+    },
+    {
+      "address": 28637363,
+      "control_type": "RESTORATION",
+      "color": "Green",
+      "extended_type": "Restoration"
+    }
+  ]
+}

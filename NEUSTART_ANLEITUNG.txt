@@ -1,0 +1,63 @@
+================================================================================
+NOVOSCREEN SNP ANALYSE - NEUSTART ANLEITUNG
+================================================================================
+Erstellt: 2025-11-26
+
+AKTUELLER STATUS:
+-----------------
+- 9-Step Pipeline ist vollständig implementiert
+- Dockerfile wurde auf "9-step" aktualisiert
+- webapp_v2.py wurde auf "9-step" aktualisiert
+- Docker Container muss neu gebaut werden
+
+DIE 9 SCHRITTE DER PIPELINE:
+----------------------------
+STEP 1: Manifest Preprocessing (step1_manifest_preprocessor.py)
+STEP 2: IDAT Beta Value Extraction (step2_idat_extractor_lowmem.py)
+STEP 3: SNP Analysis & Genotype Calling (step3_snp_analyzer_lowmem.py)
+STEP 4: Report Generation (step4_report_generator.py)
+STEP 5: SNP Quality Report - Excel + CSV (step5_quality_report_lowmem.py)
+STEP 6: Comprehensive Diagnostics - A/B/C/D error (comprehensive_snp_diagnostics.py)
+STEP 7: Shift Cause Analysis (shift_cause_analyzer.py)
+STEP 8: Final Comprehensive Summary
+STEP 9: MethylAid QC Plots (methylaid_qc_plots.py) - NEU!
+
+NACH DEM NEUSTART - SCHRITTE:
+-----------------------------
+1. Docker Desktop manuell starten
+2. Warten bis Docker bereit ist (grünes Symbol unten links)
+3. Terminal/CMD öffnen und folgenden Befehl ausführen:
+
+   docker build -t genome-studio-complete "C:\Users\ErwinSchimak\Desktop\genome_studio_docker"
+
+4. Nach erfolgreichem Build die Webapp starten:
+
+   python "C:\Users\ErwinSchimak\Desktop\genome_studio_docker\webapp_v2.py"
+
+5. Browser öffnen: http://localhost:5013
+
+WEBAPP VERSIONEN:
+-----------------
+- webapp_v2.py = Port 5013 (NEUESTE VERSION mit allen Features)
+- webapp_final.py = Port 5003 (Ältere Version)
+
+WICHTIGE DATEIEN:
+-----------------
+- Dockerfile: C:\Users\ErwinSchimak\Desktop\genome_studio_docker\Dockerfile
+- Pipeline: C:\Users\ErwinSchimak\Desktop\genome_studio_docker\run_analysis_with_diagnostics.py
+- QC Plots: C:\Users\ErwinSchimak\Desktop\genome_studio_docker\methylaid_qc_plots.py
+- Webapp: C:\Users\ErwinSchimak\Desktop\genome_studio_docker\webapp_v2.py
+
+AWS BACKUP:
+-----------
+C:\Users\ErwinSchimak\OneDrive - Novogenia GmbH\AWS\SNP_analysys\docker\pipeline\scripts\
+
+DOCKER BUILD BEFEHL (nach Neustart):
+------------------------------------
+docker build -t genome-studio-complete "C:\Users\ErwinSchimak\Desktop\genome_studio_docker"
+
+DOCKER TEST BEFEHL:
+-------------------
+docker run -it --rm genome-studio-complete python -c "print('Docker funktioniert!')"
+
+================================================================================

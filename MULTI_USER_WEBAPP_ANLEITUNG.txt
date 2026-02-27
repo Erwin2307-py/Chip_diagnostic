@@ -1,0 +1,352 @@
+================================================================================
+NOVOSCREEN - MULTI-USER WEB APPLICATION - VOLLSTÄNDIGE ANLEITUNG
+================================================================================
+
+ÜBERSICHT
+---------
+Die Multi-User Web-App erstellt AUTOMATISCH für jeden Benutzer einen eigenen
+isolierten Docker-Container. Sie müssen nichts manuell tun - alles passiert
+automatisch wenn ein Benutzer auf die Webseite zugreift!
+
+
+WIE ES FUNKTIONIERT
+-------------------
+
+1. Sie starten die Multi-User Web-App auf Port 5000
+2. Kollegen öffnen http://10.50.11.77:5000
+3. System erstellt automatisch einen Container für jeden Benutzer
+4. Jeder Benutzer wird automatisch zu seinem eigenen Container weitergeleitet
+5. Jeder arbeitet isoliert - keine Konflikte!
+
+
+SETUP (EINMALIG)
+----------------
+
+Schritt 1: Firewall-Regeln erstellen
+   → Rechtsklick auf ENABLE_MULTI_USER_FIREWALL.bat
+   → "Als Administrator ausführen"
+   → Bestätigen
+
+   Dies öffnet:
+   - Port 5000: Haupt-Web-App
+   - Ports 6000-6100: Benutzer-Container (automatisch)
+
+
+Schritt 2: Multi-User Web-App starten
+   → Doppelklick auf START_MULTI_USER_WEBAPP.bat
+
+   Sie sehen:
+   ================================================================================
+   NOVOSCREEN MULTI-USER WEB APPLICATION
+   ================================================================================
+
+   User Access:
+     Local:   http://localhost:5000
+     Network: http://10.50.11.77:5000
+
+   Admin Dashboard:
+     Local:   http://localhost:5000/admin
+     Network: http://10.50.11.77:5000/admin
+
+   ================================================================================
+
+   → Web-App läuft jetzt!
+
+
+VERWENDUNG
+----------
+
+FÜR ENDBENUTZER (Ihre Kollegen):
+---------------------------------
+
+1. Browser öffnen
+2. Eingeben: http://10.50.11.77:5000
+3. Schöne Landing-Page erscheint mit "Analyse starten" Button
+4. Klick auf "Analyse starten"
+5. System erstellt automatisch Container (dauert 3-5 Sekunden)
+6. Benutzer wird automatisch weitergeleitet
+7. Benutzer sieht seine eigene Analyse-Oberfläche
+8. Fertig!
+
+
+FÜR ADMINISTRATOR (Sie):
+------------------------
+
+Admin-Dashboard öffnen:
+   http://10.50.11.77:5000/admin
+
+Dashboard zeigt:
+   ✓ Anzahl aktiver Sessions
+   ✓ Anzahl laufender Container
+   ✓ Anzahl gestoppter Container
+   ✓ Liste aller Sessions mit Details:
+     - Session ID
+     - IP-Adresse des Benutzers
+     - Port des Containers
+     - Erstellungszeitpunkt
+     - Letzter Zugriff
+     - Status (Running/Stopped)
+
+Funktionen:
+   - "Stoppen" Button: Container sofort beenden
+   - "Alte Sessions aufräumen": Alle Sessions >24h entfernen
+   - Auto-Refresh: Seite aktualisiert sich alle 10 Sekunden
+
+
+ARCHITEKTUR
+-----------
+
+┌─────────────────────────────────────────┐
+│  Benutzer im Firmennetzwerk             │
+│  http://10.50.11.77:5000                │
+└─────────────────┬───────────────────────┘
+                  │
+                  ▼
+┌─────────────────────────────────────────┐
+│  Multi-User Web-App (Port 5000)         │
+│  - Session-Management                    │
+│  - Container-Erstellung                  │
+│  - Admin-Dashboard                       │
+└─────────────────┬───────────────────────┘
+                  │
+                  ▼
+    ┌─────────────┴─────────────┬─────────────┐
+    ▼                           ▼             ▼
+┌──────────┐              ┌──────────┐    ┌──────────┐
+│Container │              │Container │    │Container │
+│Port 6000 │              │Port 6001 │    │Port 6002 │
+│User 1    │              │User 2    │    │User 3    │
+│          │              │          │    │          │
+│Output:   │              │Output:   │    │Output:   │
+│session_1/│              │session_2/│    │session_3/│
+└──────────┘              └──────────┘    └──────────┘
+
+
+AUTOMATISCHE FEATURES
+---------------------
+
+1. SESSION-VERWALTUNG
+   - Jeder Benutzer bekommt eine eindeutige Session-ID
+   - Session wird in Cookie gespeichert
+   - Bei erneutem Besuch: gleicher Container wird wiederverwendet
+
+2. PORT-VERGABE
+   - Automatische Zuweisung freier Ports (6000, 6001, 6002, ...)
+   - Keine manuellen Port-Konflikte möglich
+
+3. OUTPUT-VERZEICHNISSE
+   - Jeder Container: eigenes Output-Verzeichnis
+   - Format: output_session_XXXXXXXX_20251120_123456
+   - Verzeichnisse bleiben auch nach Container-Stop erhalten
+
+4. AUTO-CLEANUP
+   - Sessions älter als 24h werden automatisch entfernt
+   - Läuft beim Start der Web-App
+   - Kann manuell im Admin-Dashboard gestartet werden
+
+5. CONTAINER-RECYCLING
+   - Wenn Benutzer zurückkehrt: bestehender Container wird wiederverwendet
+   - Spart Ressourcen und Zeit
+
+
+BEISPIEL-ABLAUF
+---------------
+
+Szenario: Dr. Mueller möchte eine Analyse durchführen
+
+09:00 Uhr - Dr. Mueller öffnet http://10.50.11.77:5000
+            → Sieht Landing-Page
+            → Klickt "Analyse starten"
+            → System erstellt Container auf Port 6000
+            → Wird automatisch zu http://10.50.11.77:6000 weitergeleitet
+
+09:05 Uhr - Dr. Mueller startet Analyse
+            → Analyse läuft in seinem eigenen Container
+            → Output: output_session_a1b2c3d4_20251120_090000/
+
+10:00 Uhr - Dr. Schmidt öffnet http://10.50.11.77:5000
+            → Bekommt EIGENEN Container auf Port 6001
+            → Unabhängig von Dr. Mueller!
+
+11:00 Uhr - Sie öffnen Admin-Dashboard
+            → Sehen: 2 aktive Sessions
+            → 2 laufende Container
+            → Details zu beiden Benutzern
+
+12:00 Uhr - Dr. Mueller schließt Browser
+            → Container läuft weiter
+            → Daten bleiben erhalten
+
+14:00 Uhr - Dr. Mueller öffnet wieder http://10.50.11.77:5000
+            → System erkennt seine Session
+            → Wird zu SEINEM Container weitergeleitet (Port 6000)
+            → Analyse noch vorhanden!
+
+Nächster Tag - Sie klicken "Alte Sessions aufräumen"
+               → Alle Sessions >24h werden entfernt
+               → Container gestoppt und entfernt
+               → Output-Verzeichnisse bleiben!
+
+
+WICHTIGE DATEIEN
+----------------
+
+active_sessions.json:
+   - Speichert alle aktiven Sessions
+   - Session-ID → Container-Info Mapping
+   - Wird automatisch verwaltet
+
+Output-Verzeichnisse:
+   C:\Users\ErwinSchimak\Desktop\genome_studio_docker\
+     output_session_a1b2c3d4_20251120_090000/
+     output_session_e5f6g7h8_20251120_100000/
+     output_session_i9j0k1l2_20251120_110000/
+
+
+UNTERSCHIED ZU BISHERIGEM SYSTEM
+---------------------------------
+
+VORHER (Port 5003):
+   - Ein Container für alle
+   - Nur ein Benutzer gleichzeitig
+   - Konflikte bei mehreren Benutzern
+
+JETZT (Multi-User Port 5000):
+   - Automatisch eigener Container pro Benutzer
+   - Unbegrenzt viele Benutzer gleichzeitig
+   - Keine Konflikte
+   - Automatische Verwaltung
+
+
+RESSOURCEN-MANAGEMENT
+----------------------
+
+Pro Container benötigt:
+   - ~500MB RAM
+   - ~2GB Festplatte (für Output)
+   - 1 CPU-Kern während Analyse
+
+Ihr PC (typisch):
+   - 16GB RAM → ~20 Container gleichzeitig möglich
+   - 8 CPU-Kerne → ~8 Analysen gleichzeitig optimal
+
+Empfehlung:
+   - Max. 5-10 Benutzer gleichzeitig
+   - Alte Sessions täglich aufräumen
+   - Output-Verzeichnisse regelmäßig archivieren
+
+
+ADMIN-AUFGABEN
+--------------
+
+TÄGLICH:
+   → Admin-Dashboard checken
+   → Alte Sessions aufräumen (>24h)
+
+WÖCHENTLICH:
+   → Alte Output-Verzeichnisse archivieren oder löschen
+   → Gestoppte Container entfernen
+
+BEI BEDARF:
+   → Einzelne Sessions manuell beenden (Admin-Dashboard)
+   → Docker-Images aktualisieren (docker build)
+
+
+TROUBLESHOOTING
+---------------
+
+Problem: "Container erstellen fehlgeschlagen"
+Lösung:
+   1. Docker Desktop läuft?
+   2. Genug RAM verfügbar?
+   3. docker ps -a → alle Container prüfen
+   4. Alte Container aufräumen
+
+Problem: Benutzer kann nicht zugreifen
+Lösung:
+   1. Firewall-Regeln gesetzt? (ENABLE_MULTI_USER_FIREWALL.bat)
+   2. Port 5000 erreichbar? curl http://10.50.11.77:5000
+   3. Web-App läuft? (START_MULTI_USER_WEBAPP.bat)
+
+Problem: Zu viele Container laufen
+Lösung:
+   1. Admin-Dashboard öffnen
+   2. "Alte Sessions aufräumen" klicken
+   3. Oder manuell: docker ps -a, docker stop, docker rm
+
+Problem: Port bereits belegt
+Lösung:
+   - System wählt automatisch nächsten freien Port
+   - Sollte nicht passieren
+   - Falls doch: docker ps → prüfen welche Ports belegt
+
+Problem: Session-Daten verloren
+Lösung:
+   - Cookies aktiviert im Browser?
+   - Privater Modus deaktiviert?
+   - Session-ID manuell aus Admin-Dashboard
+
+
+SICHERHEIT
+----------
+
+✓ Sessions sind isoliert (eigene Container)
+✓ Benutzer können sich nicht gegenseitig beeinflussen
+✓ Jeder hat eigenes Output-Verzeichnis
+✓ Sessions laufen nur im Firmennetzwerk (10.50.11.77)
+✓ Automatische Cleanup-Funktion
+
+✗ KEINE Authentifizierung (jeder im Netzwerk kann zugreifen)
+✗ KEINE Verschlüsselung (HTTP nicht HTTPS)
+
+Für Produktiv-Umgebung empfohlen:
+   → Basic Auth hinzufügen (siehe authentication_wrapper.py)
+   → HTTPS mit SSL-Zertifikat (siehe nginx_novoscreen.conf)
+   → VPN oder IP-Whitelist
+
+
+WEITERLEITUNG VON BENUTZER ZU CONTAINER
+----------------------------------------
+
+Die Weiterleitung funktioniert automatisch:
+
+1. Benutzer: http://10.50.11.77:5000
+2. System: Erstellt Container auf Port 6000
+3. System: redirect(f"http://localhost:{port}")
+4. Benutzer sieht: http://localhost:6000 ❌ FALSCH!
+
+Problem: "localhost" funktioniert nur auf Ihrem PC!
+
+Lösung in webapp_multi_user.py Zeile 547:
+   ÄNDERN VON:
+   return redirect(f"http://localhost:{port}")
+
+   ÄNDERN ZU:
+   return redirect(f"http://10.50.11.77:{port}")
+
+Oder dynamisch:
+   host = request.host.split(':')[0]
+   return redirect(f"http://{host}:{port}")
+
+
+ZUSAMMENFASSUNG
+---------------
+
+STARTEN:
+   1. ENABLE_MULTI_USER_FIREWALL.bat (als Admin, einmalig)
+   2. START_MULTI_USER_WEBAPP.bat
+
+BENUTZERN MITTEILEN:
+   "Öffne http://10.50.11.77:5000 und klicke auf 'Analyse starten'"
+
+ADMIN-DASHBOARD:
+   http://10.50.11.77:5000/admin
+
+AUFRÄUMEN:
+   - Im Admin-Dashboard: "Alte Sessions aufräumen"
+   - Oder: docker stop $(docker ps -q --filter "name=novoscreen-session")
+
+
+================================================================================
+Bei Fragen: Siehe CLAUDE.md oder diese Anleitung
+================================================================================

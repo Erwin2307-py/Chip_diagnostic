@@ -1,0 +1,19 @@
+# Dockerfile für EPIC Referenz-IDATs (GSE125105)
+# Build: docker build -t reference-idats-epic -f Dockerfile.reference-epic .
+# Größe: ~5.8 GB
+
+FROM alpine:latest
+
+LABEL description="NCBI GEO GSE125105 - EPIC Array Reference IDATs"
+LABEL array_type="Illumina MethylationEPIC (850K)"
+LABEL samples="699"
+LABEL source="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE125105"
+
+RUN mkdir -p /data/reference_idats/GSE125105
+
+# Kopiere alle EPIC IDAT.gz Dateien
+COPY reference_idats/GSE125105/ /data/reference_idats/GSE125105/
+
+WORKDIR /data/reference_idats
+
+CMD ["sh", "-c", "echo 'GSE125105 EPIC Reference IDATs' && ls /data/reference_idats/GSE125105/*.idat.gz | wc -l && echo 'IDAT files available'"]

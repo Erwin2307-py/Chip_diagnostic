@@ -1,0 +1,65 @@
+# Docker build context exclusions
+# This file reduces build context size significantly
+
+# Exclude output directories
+output_idat/
+output/
+output_test_container/
+temp/
+
+# Exclude IDAT data files (will be mounted at runtime)
+*.idat
+208*/*
+
+# Exclude uploaded files
+uploads/
+
+# Exclude manifest files that are copied separately (HM27 etc)
+# But keep ManifestFile/ which contains NovoScreen manifest
+manifests/
+!ManifestFile/
+
+# Exclude logs
+*.log
+logs/
+
+# Exclude git
+.git/
+.gitignore
+
+# Exclude backups and OneDrive synced files
+*backup*
+*.bak
+
+# Exclude Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+.eggs/
+*.egg-info/
+*.egg
+.pytest_cache/
+
+# Exclude IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Exclude test data
+test_data/
+test_*/
+
+# Exclude documentation (not needed in container)
+*.md
+!README.md
+
+# Exclude Windows batch files (not needed in container)
+*.bat
+
+# Exclude large downloaded reference files
+reference_idats/
+downloaded_idats/

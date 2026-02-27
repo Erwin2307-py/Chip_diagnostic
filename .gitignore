@@ -1,0 +1,46 @@
+# Large data files - manifests (100MB-900MB each)
+illumina_manifests/
+ManifestFile/
+
+# IDAT files and analysis output
+output_idat/
+temp/
+test_output/
+test_temp/
+reference_idats/
+
+# Manifest data containers
+manifests/
+illumina_manifest/
+manifest_container/
+illumina_manifests;C/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Logs
+*.log
+
+# Lock/temp files (OneDrive/Claude)
+_ul*
+
+# Status artifacts
+status_current.json
+status_full.json
+
+# Binary/large files
+*.idat
+*.bpm
+*.xlsx
+*.pdf
+
+# Papers directory
+Paper/
+
+# Credentials/secrets
+ZUGANGSDATEN_CREDENTIALS.txt
+
+# Claude Code local settings
+.claude/

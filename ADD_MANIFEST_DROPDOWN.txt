@@ -1,0 +1,131 @@
+ANLEITUNG: MANIFEST-DROPDOWN ZUR WEBAPP HINZUFÜGEN
+==================================================
+
+Diese Änderungen müssen in webapp_final.py vorgenommen werden:
+
+1. CONFIG IST BEREITS AKTUALISIERT ✓
+   - manifest_type: 'custom' (Standard)
+   - AVAILABLE_MANIFESTS Dictionary definiert
+
+2. HTML-TEMPLATE ÄNDERUNG:
+
+   Im Settings-Grid, NACH dem "Illumina Manifest verwenden" Checkbox,
+   füge diesen HTML-Block hinzu:
+
+```html
+<!-- NEU: Manifest-Auswahl Dropdown -->
+<div class="setting-group">
+    <label for="manifest_type">
+        <span style="font-size: 1.1em;">📋</span> Manifest-Typ
+    </label>
+    <select id="manifest_type" onchange="updateManifestSelection()">
+        {% for key, info in manifests.items() %}
+        <option value="{{ key }}"
+                {% if config.manifest_type == key %}selected{% endif %}>
+            {{ info.name }}
+        </option>
+        {% endfor %}
+    </select>
+    <small id="manifest_description" style="color: #666; margin-top: 5px; display: block;">
+        {{ manifests[config.manifest_type].description }}
+    </small>
+</div>
+```
+
+3. JAVASCRIPT HINZUFÜGEN (im <script> Block):
+
+```javascript
+function updateManifestSelection() {
+    const select = document.getElementById('manifest_type');
+    const selectedType = select.value;
+
+    // Update description
+    fetch('/get_manifest_info?type=' + selectedType)
+        .then(r => r.json())
+        .then(data => {
+            document.getElementById('manifest_description').textContent = data.description;
+        });
+}
+```
+
+4. NEUE FLASK ROUTES HINZUFÜGEN:
+
+```python
+@app.route('/get_manifest_info')
+def get_manifest_info():
+    """Get info about selected manifest type"""
+    manifest_type = request.args.get('type', 'custom')
+    if manifest_type in AVAILABLE_MANIFESTS:
+        return jsonify(AVAILABLE_MANIFESTS[manifest_type])
+    return jsonify({'error': 'Unknown manifest type'}), 404
+
+@app.route('/update_manifest', methods=['POST'])
+def update_manifest():
+    """Update selected manifest type"""
+    data = request.json
+    manifest_type = data.get('manifest_type', 'custom')
+
+    if manifest_type not in AVAILABLE_MANIFESTS:
+        return jsonify({'error': 'Invalid manifest type'}), 400
+
+    config['manifest_type'] = manifest_type
+
+    # Update use_illumina_manifest flag
+    if manifest_type == 'custom':
+        config['use_illumina_manifest'] = False
+    elif manifest_type == 'auto':
+        config['use_illumina_manifest'] = True
+        # Auto-detection logic will be handled in Docker
+    else:
+        config['use_illumina_manifest'] = True
+        # Specific manifest file will be used
+
+    return jsonify({
+        'success': True,
+        'manifest_type': manifest_type,
+        'use_illumina': config['use_illumina_manifest']
+    })
+```
+
+5. INDEX ROUTE AKTUALISIEREN:
+
+In der @app.route('/') Funktion, ÄNDERN von:
+```python
+return render_template_string(HTML_TEMPLATE, config=config)
+```
+
+ZU:
+```python
+return render_template_string(HTML_TEMPLATE,
+                             config=config,
+                             manifests=AVAILABLE_MANIFESTS)
+```
+
+6. START_ANALYSIS ROUTE AKTUALISIEREN:
+
+In run_analysis() Funktion, NACH dem Docker-Command Aufbau,
+füge manifest-spezifische Parameter hinzu:
+
+```python
+# Manifest handling
+if config['manifest_type'] == 'auto':
+    docker_cmd.extend(['--auto-detect-manifest'])
+elif config['manifest_type'] != 'custom':
+    # Use specific Illumina manifest
+    manifest_file = AVAILABLE_MANIFESTS[config['manifest_type']]['file']
+    manifest_path = os.path.join(BASE_DIR, manifest_file)
+    docker_cmd.extend([
+        '-v', f'{manifest_path}:/data/manifest/illumina_manifest.tsv',
+        '--use-illumina-manifest'
+    ])
+```
+
+FERTIG!
+=======
+
+Die Webapp wird dann:
+- ✓ Standardmäßig "Eigenes Manifest (NovoScreen)" verwenden
+- ✓ Dropdown-Menü mit allen verfügbaren Manifesten anzeigen
+- ✓ Beschreibung des gewählten Manifests anzeigen
+- ✓ Automatische Erkennung als Option
+- ✓ Live-Update beim Auswählen

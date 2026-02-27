@@ -1,0 +1,70 @@
+================================================================================
+           DOCKER MEMORY ERHÖHEN - ANLEITUNG FÜR 4-CHIP ANALYSE
+================================================================================
+
+AKTUELLER STATUS:
+-----------------
+Docker Memory: 7.175 GB (ZU WENIG für 4 parallele Chips!)
+Benötigt: Mindestens 16 GB für 4 Chips parallel
+
+================================================================================
+SCHRITT-FÜR-SCHRITT ANLEITUNG:
+================================================================================
+
+1. Docker Desktop öffnen
+   - Klicke auf das Docker-Symbol in der Taskleiste (unten rechts)
+   - Oder starte Docker Desktop aus dem Startmenü
+
+2. Einstellungen öffnen
+   - Klicke auf das Zahnrad-Symbol (⚙️) oben rechts
+   - Oder drücke Strg+, (Komma)
+
+3. Resources auswählen
+   - Im linken Menü auf "Resources" klicken
+   - Dann auf "Advanced" (falls vorhanden)
+
+4. Memory erhöhen
+   - Finde den "Memory" Schieberegler
+   - Erhöhe auf MINDESTENS 16 GB (besser 20-24 GB wenn verfügbar)
+   - CPU Cores: Setze auf mindestens 4-6
+
+5. Apply & Restart
+   - Klicke "Apply & Restart"
+   - Warte bis Docker neu gestartet ist (1-2 Minuten)
+
+================================================================================
+EMPFOHLENE EINSTELLUNGEN:
+================================================================================
+
+Für 4 Chips parallel:
+  Memory:     16-24 GB
+  CPU:        4-8 Cores
+  Swap:       2-4 GB
+  Disk:       50+ GB
+
+Für 2 Chips parallel (falls wenig RAM):
+  Memory:     10-12 GB
+  CPU:        4 Cores
+  Swap:       2 GB
+
+================================================================================
+NACH DER ÄNDERUNG:
+================================================================================
+
+1. Überprüfe die neue Einstellung:
+   docker system info | findstr "Total Memory"
+
+2. Starte die Analyse neu:
+   - START_ALL_CHIPS_ANALYSIS.bat ausführen
+   - Oder über Web-Interface: http://localhost:5015
+
+================================================================================
+ALTERNATIVE: SEQUENTIELLE ANALYSE
+================================================================================
+
+Falls nicht genug RAM verfügbar ist, kann das neue Skript:
+  run_all_chips_sequential.py
+
+die 4 Chips nacheinander analysieren (langsamer aber sicher).
+
+================================================================================

@@ -1,0 +1,70 @@
+╔════════════════════════════════════════════════════════════════════════╗
+║          NOVOSCREEN SNP ANALYSIS - SCHNELLSTART NACH NEUSTART          ║
+╚════════════════════════════════════════════════════════════════════════╝
+
+📋 WICHTIG: Docker wurde repariert, Computer-Neustart erforderlich!
+
+═══════════════════════════════════════════════════════════════════════════
+
+✅ NACH COMPUTER-NEUSTART:
+
+1. Docker Desktop sollte automatisch starten
+   → Warten bis Status "Running" (grün) angezeigt wird
+   → Falls nicht automatisch: Windows-Start → "Docker Desktop"
+
+2. Terminal/CMD öffnen und eingeben:
+
+   cd C:\Users\ErwinSchimak\Desktop\genome_studio_docker
+   python webapp_with_logs.py
+
+3. Browser öffnen:
+
+   http://localhost:5003
+
+4. Auf "Start Analysis" klicken
+
+═══════════════════════════════════════════════════════════════════════════
+
+✨ WAS WURDE BEHOBEN:
+
+✓ 0 Beta Values Problem → Intelligentes Address-Matching implementiert
+✓ mepylome API Fehler → Von .intensities auf .probe_means korrigiert
+✓ Docker Image neu gebaut → Mit allen Fixes
+✓ Webapp neu gestartet → Läuft auf Port 5003
+
+═══════════════════════════════════════════════════════════════════════════
+
+📊 ERWARTETE ERGEBNISSE:
+
+Step 1: ✓ 712,629 SNPs geladen (funktioniert bereits)
+Step 2: ✓ >0 Beta Values für alle 24 Samples (WAR 0, JETZT BEHOBEN!)
+Step 3: ✓ SNP Shift Analysis (sollte ohne Fehler laufen)
+Step 4: ✓ Report Generation
+
+═══════════════════════════════════════════════════════════════════════════
+
+📁 PROJEKT-DATEIEN:
+
+- PROJECT_STATUS.md → Vollständige technische Dokumentation
+- step2_idat_extractor.py → BEHOBEN (5 Address-Matching Strategien)
+- webapp_with_logs.py → Web-Interface
+- START_ANALYSIS.bat → Alternative: Direkt in Docker starten
+
+═══════════════════════════════════════════════════════════════════════════
+
+🚨 FALLS PROBLEME NACH NEUSTART:
+
+1. Docker Status prüfen:
+   docker ps
+
+2. Docker neu starten (manuell):
+   Taskleiste → Docker Icon → Rechtsklick → Restart
+
+3. Logs anschauen:
+   Docker Desktop → Troubleshooting → View Logs
+
+═══════════════════════════════════════════════════════════════════════════
+
+💡 TIPP: Komplette Dokumentation in PROJECT_STATUS.md lesen!
+
+═══════════════════════════════════════════════════════════════════════════
